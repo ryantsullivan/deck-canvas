@@ -6,19 +6,19 @@
   "hero": "canvas",
   "highlights": [
     {
-      "title": "Get the story right first",
+      "title": "Start with the storyline",
       "text": "Read the titles on their own, and change the argument before any slide is built.",
       "picture": "storyline",
       "feature": "Start with the story"
     },
     {
-      "title": "Charts that hold real data",
+      "title": "Charts with editable data",
       "text": "Double-click a chart to edit its numbers. In PowerPoint it is still a chart.",
       "picture": "chart-data",
       "feature": "Charts and tables with real data"
     },
     {
-      "title": "The AI suggests, you decide",
+      "title": "Accept or reject each suggestion",
       "text": "See the slide before and after, with the reason, and accept or reject the change.",
       "picture": "suggestion",
       "feature": "Work with the AI on the same slides"
@@ -26,7 +26,7 @@
   ],
   "guide": [
     {
-      "title": "Side by side",
+      "title": "Work with the AI",
       "features": {
         "Work with the AI on the same slides": {
           "text": "Type, drag and resize while the AI works. Once a slide has content, its changes arrive as suggestions.",
