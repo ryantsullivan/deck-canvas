@@ -4,7 +4,8 @@
  * Assembles the installable plugin tree: the plugin files from the repo root plus the built engine
  * (`scripts/deck-canvas-engine` for Linux and the same name with `.exe` for Windows) and canvas page
  * (`web/`), and nothing a developer needs (sources, tests, CLAUDE.md, node_modules, vendor). CI validates this tree with
- * `claude plugin validate --strict`, and the release workflow pushes it to the `release` branch.
+ * `claude plugin validate --strict`, and the release workflow publishes the public form of it
+ * (public-plugin.mjs).
  *
  *   node scripts/assemble-plugin.mjs [--out out/plugin] [--engine <binary>]
  *                                    [--engine-windows <exe>] [--web <dir>]
@@ -106,16 +107,24 @@ export function assemble(repo, out, options = {}) {
 }
 
 /**
- * The catalog in the repo points at the release branch. In the tree it lists the tree itself, so a
- * copy of the folder, or a zip of it, installs with no network.
+ * People install from the marketplace that all the canvas plugins share, in a repository of its own. The
+ * tree is also a marketplace that lists only itself, so a copy of the folder installs with no network.
  * @param {string} out
  */
 function listItself(out) {
-  const path = join(out, '.claude-plugin/marketplace.json');
-  const catalog = readJson(path);
-  if (!catalog) return;
-  catalog.plugins[0].source = './';
-  writeFileSync(path, JSON.stringify(catalog, null, 2) + '\n');
+  const manifest = readJson(join(out, '.claude-plugin/plugin.json'));
+  if (!manifest) return;
+  const { name, author, description } = manifest;
+  const catalog = {
+    name,
+    owner: author,
+    metadata: { description: `${name}, from a copy of its folder.` },
+    plugins: [{ name, source: './', description }],
+  };
+  writeFileSync(
+    join(out, '.claude-plugin/marketplace.json'),
+    JSON.stringify(catalog, null, 2) + '\n',
+  );
 }
 
 /**

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // @ts-check
 /**
- * Makes the plugin as the public repository holds it, from an assembled and built plugin tree, and
- * searches it. It is for people who only use the plugin, so the tree has no source maps, evals or developer notes,
- * and its README has the public install address:
+ * Makes the plugin as the `release` branch holds it, from an assembled and built plugin tree, and
+ * searches it. It is for people who only use the plugin, so the tree has no source maps, evals or developer
+ * notes:
  *
  *   node scripts/public-plugin.mjs [--from out/plugin] [--out out/public]
  *
@@ -32,9 +32,6 @@ import { checkTree } from './assemble-plugin.mjs';
 import { findNames, listGiven, readNames } from './names.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-
-/** The public repository, as people type it to install the plugin. */
-export const PUBLIC = 'ryantsullivan/deck-canvas-plugin';
 
 /** Every file the public tree may hold. */
 const EXPECTED = [
@@ -114,12 +111,6 @@ export function makePublic(from, out) {
       text.replace(/\n?(\/\/# sourceMappingURL=\S+|\/\*# sourceMappingURL=\S+ \*\/)\s*$/, '\n'),
     );
   }
-  edit(out, '.claude-plugin/plugin.json', (text) => {
-    const manifest = JSON.parse(text);
-    manifest.repository = `https://github.com/${PUBLIC}`;
-    return JSON.stringify(manifest, null, 2) + '\n';
-  });
-  edit(out, 'README.md', publicReadme);
   // These two files point at parts of the source, in one sentence each.
   edit(out, 'THIRD-PARTY-NOTICES.txt', (text) =>
     text.replace(/ This file is written by\s+scripts\/notices\.mjs\./, ''),
@@ -127,29 +118,6 @@ export function makePublic(from, out) {
   edit(out, 'packs/neutral/README.md', (text) =>
     text.replace(/ `docs\/PACKS\.md` describes\s+the files\./, ''),
   );
-}
-
-/**
- * The README for people who have the plugin and not its source.
- * @param {string} text
- */
-export function publicReadme(text) {
-  const readme = text
-    .replace(/^## Develop\n[\s\S]*?(?=^## |(?![\s\S]))/m, '')
-    .replace(/\bryantsullivan\/deck-canvas(?![\w-])/g, PUBLIC)
-    .replace(
-      /unzip the plugin from a\s+`Release` run and add that folder/,
-      'copy this repository over and\nadd its folder',
-    );
-  if (/`Release` run/.test(readme)) {
-    throw new Error(
-      'README.md sends people to a Release run, which only the private repository has.',
-    );
-  }
-  if (!readme.includes(`marketplace add ${PUBLIC}`)) {
-    throw new Error('README.md does not say how to install from the public repository.');
-  }
-  return readme.trimEnd() + '\n';
 }
 
 /**
