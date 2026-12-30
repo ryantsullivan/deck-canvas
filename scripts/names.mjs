@@ -21,6 +21,10 @@ export function readNames(
   for (const [i, line] of list.split('\n').entries()) {
     const words = line.toLowerCase().match(/[a-z0-9]+/g) ?? [];
     if (words.length > 3) throw new Error(`Line ${i + 1} of FORBIDDEN_TERMS has over three words.`);
+    // A hash would be taken for a word that no file holds, and the check would pass without checking.
+    if (words.some((w) => /^[0-9a-f]{64}$/.test(w))) {
+      throw new Error(`Line ${i + 1} of FORBIDDEN_TERMS is a hash. Write the name itself.`);
+    }
     if (words.length > 0) names.add(sha(words.join(' '))).add(sha(words.join('')));
   }
   if (names.size === 0) {

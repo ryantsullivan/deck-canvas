@@ -5,6 +5,8 @@
 //   node scripts/check-names.mjs            check every tracked file (names and contents)
 //   git log --format=%B | node scripts/check-names.mjs --stdin   check commit messages, PR text
 //
+// The log of a public repository is public, so what this prints says where a name is and never repeats it.
+//
 // Words are runs of letters and digits, so `a-b`, `a_b` and `a b` are the same two words.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -37,9 +39,11 @@ if (process.argv.includes('--stdin')) {
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
     .split('\0')
     .filter(Boolean);
-  for (const file of files) {
-    if (findLines(file).length) {
-      process.stdout.write(`${file}: its path names something that must stay out of this repo\n`);
+  for (const [i, file] of files.entries()) {
+    const named = findLines(file).length > 0;
+    const shown = named ? `Path ${i + 1} of git ls-files` : file;
+    if (named) {
+      process.stdout.write(`${shown} names something that must stay out of this repo\n`);
       failures++;
     }
     if (SKIP.some((re) => re.test(file))) continue;
@@ -51,7 +55,7 @@ if (process.argv.includes('--stdin')) {
     }
     if (text.includes('\0')) continue;
     for (const line of findLines(text)) {
-      process.stdout.write(`${file}:${line}: names something that must stay out of this repo\n`);
+      process.stdout.write(`${shown}:${line}: names something that must stay out of this repo\n`);
       failures++;
     }
   }
@@ -62,3 +66,4 @@ if (failures) {
   );
   process.exit(1);
 }
+process.stdout.write('The list of names was read, and none of them was found.\n');
