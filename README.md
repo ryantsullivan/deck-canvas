@@ -12,6 +12,8 @@ business case or a project review, and who wants help with the pages without giv
 
 ## Install
 
+The first version is not released yet. Until it is, these commands do not work.
+
 ```sh
 claude plugin marketplace add ryantsullivan/deck-canvas
 claude plugin install deck-canvas@deck-canvas
