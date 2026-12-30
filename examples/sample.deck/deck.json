@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "title": "Faster claims at Larkspur Mutual",
+  "pack": {
+    "name": "neutral",
+    "version": "0.1.0"
+  },
+  "slides": [
+    "s-cover",
+    "s-why",
+    "s-hours",
+    "s-mix",
+    "s-steps",
+    "s-flow",
+    "s-next"
+  ],
+  "mode": "auto",
+  "review": "draft",
+  "purpose": "present"
+}

@@ -1,0 +1,133 @@
+[
+  [
+    "get_feedback",
+    {
+      "path": "decks/claims.deck"
+    }
+  ],
+  [
+    "edit_slide",
+    {
+      "path": "decks/claims.deck",
+      "slide": "s-why",
+      "set": [
+        {
+          "id": "e-title",
+          "zone": "title",
+          "type": "text",
+          "text": "Claims wait **nine days** before anyone reads them, because intake is manual"
+        }
+      ],
+      "mode": "suggest",
+      "reason": "Puts the cause in the title, as asked",
+      "batch": "review"
+    }
+  ],
+  [
+    "edit_slide",
+    {
+      "path": "decks/claims.deck",
+      "slide": "s-hours",
+      "set": [
+        {
+          "id": "e-rail",
+          "zone": "rail",
+          "type": "text",
+          "text": "Most of the gain comes in Q3, once both queues share one checklist"
+        }
+      ],
+      "mode": "suggest",
+      "reason": "Shorter, without the bold",
+      "batch": "review"
+    }
+  ],
+  [
+    "edit_slide",
+    {
+      "path": "decks/claims.deck",
+      "slide": "s-plan",
+      "set": [
+        {
+          "id": "e-table",
+          "zone": "main",
+          "type": "table",
+          "rows": [
+            ["Step", "Owner", "Done by"],
+            ["Agree one checklist", "Dana Whitlock", "15 January"],
+            ["Train 40 people", "Learning lead", "31 January"],
+            ["Run the pilot", "Motor queue lead", "30 April"]
+          ]
+        }
+      ],
+      "mode": "suggest",
+      "reason": "Names the owner",
+      "batch": "review"
+    }
+  ],
+  [
+    "edit_slide",
+    {
+      "path": "decks/claims.deck",
+      "slide": "s-ask",
+      "set": [
+        {
+          "id": "e-body",
+          "zone": "main",
+          "type": "text",
+          "text": "- **Decision:** fund a one-quarter pilot in the motor queue\n- **Cost:** 92,000 for tools and training\n- **Return:** 1,900 hours a quarter by Q4\n- **Owner:** head of claims"
+        }
+      ],
+      "mode": "suggest",
+      "reason": "The new quote is 92,000",
+      "batch": "review"
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "decks/claims.deck",
+      "thread": "t-1",
+      "body": "Suggested on the slide."
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "decks/claims.deck",
+      "thread": "t-2",
+      "body": "Suggested on the slide."
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "decks/claims.deck",
+      "thread": "t-3",
+      "body": "Suggested on the slide."
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "decks/claims.deck",
+      "thread": "t-4",
+      "body": "Suggested on the slide."
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "decks/claims.deck",
+      "thread": "t-5",
+      "body": "Nobody has given the saving in money yet, so I left it open."
+    }
+  ],
+  [
+    "reply",
+    {
+      "path": "decks/claims.deck",
+      "thread": "t-6",
+      "body": "Suggested on the slide."
+    }
+  ]
+]

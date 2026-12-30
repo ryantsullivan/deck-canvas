@@ -1,0 +1,10 @@
+[
+  [
+    "build_slide",
+    {
+      "path": "decks/claims.deck",
+      "layout": "exhibit-rail",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Customer satisfaction starts from 61 before the pilot</h1>\n<chart id=\"e-score\" data-zone=\"main\" type=\"column\" exhibit=\"Satisfaction score, before the pilot\" source=\"Customer survey (illustrative)\" labels>\nWhen,Score\nBefore,61\n</chart>\n<p id=\"e-gap\" data-zone=\"rail\" data-waiting>Score after the pilot, once the survey is in</p>"
+    }
+  ]
+]

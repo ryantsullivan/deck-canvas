@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "threads": [
+    {
+      "id": "t-1",
+      "anchor": {
+        "slide": "s-why",
+        "element": "e-title"
+      },
+      "status": "open",
+      "comments": [
+        {
+          "id": "c-1",
+          "author": {
+            "kind": "person",
+            "name": "Priya"
+          },
+          "body": "Say why they wait. The cause belongs in the title.",
+          "createdAt": "2026-12-18T10:01:00Z",
+          "toClaude": true
+        }
+      ]
+    },
+    {
+      "id": "t-2",
+      "anchor": {
+        "slide": "s-hours",
+        "element": "e-rail"
+      },
+      "status": "open",
+      "comments": [
+        {
+          "id": "c-2",
+          "author": {
+            "kind": "person",
+            "name": "Priya"
+          },
+          "body": "Shorter, and drop the bold.",
+          "createdAt": "2026-12-18T10:02:00Z",
+          "toClaude": true
+        }
+      ]
+    },
+    {
+      "id": "t-3",
+      "anchor": {
+        "slide": "s-plan",
+        "element": "e-table",
+        "quote": "Head of claims"
+      },
+      "status": "open",
+      "comments": [
+        {
+          "id": "c-3",
+          "author": {
+            "kind": "person",
+            "name": "Tomas"
+          },
+          "body": "The checklist is owned by Dana Whitlock, not the head of claims.",
+          "createdAt": "2026-12-18T10:03:00Z",
+          "toClaude": true
+        }
+      ]
+    },
+    {
+      "id": "t-4",
+      "anchor": {
+        "slide": "s-ask",
+        "element": "e-body",
+        "quote": "85,000"
+      },
+      "status": "open",
+      "comments": [
+        {
+          "id": "c-4",
+          "author": {
+            "kind": "person",
+            "name": "Tomas"
+          },
+          "body": "The new supplier quote is 92,000. Please update the cost.",
+          "createdAt": "2026-12-18T10:04:00Z",
+          "toClaude": true
+        }
+      ]
+    },
+    {
+      "id": "t-5",
+      "anchor": {
+        "slide": "s-ask",
+        "element": "e-body",
+        "quote": "1,900 hours a quarter"
+      },
+      "status": "open",
+      "comments": [
+        {
+          "id": "c-5",
+          "author": {
+            "kind": "person",
+            "name": "Priya"
+          },
+          "body": "What is the return in money, not only hours?",
+          "createdAt": "2026-12-18T10:05:00Z",
+          "toClaude": true
+        }
+      ]
+    },
+    {
+      "id": "t-6",
+      "anchor": {
+        "slide": "s-teams",
+        "element": "e-title"
+      },
+      "status": "open",
+      "comments": [
+        {
+          "id": "c-6",
+          "author": {
+            "kind": "person",
+            "name": "Tomas"
+          },
+          "body": "Is this still true? I thought pet had grown.",
+          "createdAt": "2026-12-18T10:06:00Z",
+          "toClaude": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "s-plan",
+  "layout": "roadmap",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "Every team is on the new intake **by the end of September**"
+    },
+    {
+      "id": "e-plan",
+      "zone": "main",
+      "type": "table",
+      "rows": [
+        [
+          "Workstream",
+          "April to June",
+          "July to September",
+          "October to December"
+        ],
+        [
+          "**Teams**",
+          "North and West join",
+          "South and Central join",
+          "All teams settled"
+        ],
+        [
+          "**Checklist**",
+          "One list for both queues",
+          "Broker claims added",
+          "Reviewed each month"
+        ],
+        [
+          "**Document checks**",
+          "Photos and invoices",
+          "Medical letters",
+          "Handwritten forms"
+        ],
+        [
+          "**People**",
+          "Two coaches a team",
+          "Assessors move to complex claims",
+          "Coaches hand over"
+        ]
+      ]
+    },
+    {
+      "id": "e-gates",
+      "zone": "gates",
+      "type": "text",
+      "text": "Decision points: end of June, to go on to four teams; end of September, to close the old queue"
+    }
+  ]
+}

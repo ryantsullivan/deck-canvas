@@ -1,0 +1,38 @@
+[
+  [
+    "edit_slide",
+    {
+      "path": "decks/claims.deck",
+      "slide": "s-teams",
+      "remove": ["e-body"],
+      "set": [
+        {
+          "id": "e-backlog",
+          "type": "chart",
+          "zone": "main",
+          "chart": "bar",
+          "exhibit": "Open claims by team",
+          "source": "Claims system, November 2026 (illustrative)",
+          "labels": true,
+          "data": {
+            "rows": [
+              ["Team", "Open claims"],
+              ["Motor", 420],
+              ["Property", 310],
+              ["Travel", 180],
+              ["Pet", 60]
+            ]
+          }
+        }
+      ],
+      "reason": "The bullets are four numbers to compare"
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "decks/claims.deck",
+      "slide": "s-teams"
+    }
+  ]
+]

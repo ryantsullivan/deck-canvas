@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "engine": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/deck-canvas-engine",
+      "args": [],
+      "env": {
+        "DECK_CANVAS_ROOT": "${CLAUDE_PROJECT_DIR}",
+        "DECK_CANVAS_DATA": "${CLAUDE_PLUGIN_DATA}"
+      }
+    }
+  }
+}

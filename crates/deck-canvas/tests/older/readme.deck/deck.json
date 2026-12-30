@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Pay simple claims in two days",
+  "pack": {
+    "name": "neutral",
+    "version": "1.1.0"
+  },
+  "slides": [
+    "s-cover",
+    "s-summary",
+    "s-hours",
+    "s-days",
+    "s-flow",
+    "s-score",
+    "s-plan",
+    "s-ask"
+  ],
+  "purpose": "present",
+  "thought": "Automating intake lets Larkspur Mutual pay simple claims in two days instead of nine, with the same people"
+}

@@ -1,0 +1,13 @@
+{
+  "slides": 5,
+  "charts": [],
+  "text": {
+    "1": ["Three steps hold most"],
+    "2": ["Pilot lead", "Assessment", "Payment"]
+  },
+  "groups": { "2": ["e-teams"] },
+  "tables": { "1": [5, 4], "3": [2, 2] },
+  "joined": { "2": 4, "4": 3, "5": 1 },
+  "drawn": { "4": ["e-i1", "e-i2", "e-i3", "e-i4"] },
+  "pictures": { "5": ["e-photo", "e-panel", "e-again"] }
+}

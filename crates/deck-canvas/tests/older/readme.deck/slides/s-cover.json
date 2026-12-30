@@ -1,0 +1,18 @@
+{
+  "id": "s-cover",
+  "layout": "cover",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "Pay simple claims in two days"
+    },
+    {
+      "id": "e-sub",
+      "zone": "lede",
+      "type": "text",
+      "text": "Larkspur Mutual, steering group, March 2027"
+    }
+  ]
+}

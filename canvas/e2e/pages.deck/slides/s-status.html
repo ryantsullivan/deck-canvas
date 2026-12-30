@@ -1,0 +1,245 @@
+<section>
+  <style>
+    .state {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 24px;
+    }
+    .overall {
+      flex: none;
+      width: 178px;
+      padding: 12px 16px 13px;
+      background: var(--mid);
+    }
+    .overall p {
+      font-size: var(--label);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .overall b {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 21pt;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .state .lead {
+      flex: 1;
+    }
+    .facts {
+      flex: none;
+      width: 352px;
+      display: flex;
+      gap: 18px;
+    }
+    .fact {
+      flex: 1;
+    }
+    .body {
+      display: flex;
+      gap: 38px;
+      margin-bottom: 20px;
+    }
+    .work {
+      flex: 1;
+    }
+    .work td {
+      height: 43px;
+    }
+    .work .name {
+      width: 146px;
+    }
+    .work .says {
+      width: 98px;
+      white-space: nowrap;
+    }
+    .work .goes {
+      width: 86px;
+      white-space: nowrap;
+    }
+    .work .mark {
+      margin-right: 8px;
+    }
+    .work .then {
+      width: 186px;
+    }
+    .side {
+      flex: none;
+      width: 352px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .side .label {
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid var(--text);
+    }
+    .date {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 9px;
+    }
+    .date .when {
+      width: 52px;
+    }
+    .date .what {
+      flex: 1;
+    }
+    .risk {
+      display: flex;
+      gap: 12px;
+      padding-top: 10px;
+    }
+    .risk .mark {
+      margin-top: 3px;
+    }
+    .risk p {
+      flex: 1;
+    }
+    .ask {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      padding: 16px 18px;
+      background: var(--structure);
+      color: var(--on-structure);
+      font-size: var(--body);
+    }
+    .ask .label {
+      color: var(--on-structure);
+    }
+  </style>
+  <div class="eyebrow">Claims assistant · status at 13 February</div>
+  <h1>The pilot saves the hours we planned, but late policy data puts the March rollout at risk</h1>
+  <div class="state">
+    <div class="overall">
+      <p>Overall</p>
+      <b>At risk</b>
+    </div>
+    <p class="lead">
+      <b>Four of six workstreams are on track.</b> The supplier has twice missed the policy data
+      that the rollout needs.
+    </p>
+    <div class="facts">
+      <div class="fact">
+        <b>2,340</b>
+        <p>hours saved since 1 January</p>
+      </div>
+      <div class="fact">
+        <b>71%</b>
+        <p>of adjusters use it weekly</p>
+      </div>
+      <div class="fact">
+        <b>$1.1M</b>
+        <p>spent of a $1.6M budget</p>
+      </div>
+    </div>
+  </div>
+  <div class="body">
+    <table class="work">
+      <thead>
+        <tr>
+          <th>Workstream</th>
+          <th>Status</th>
+          <th>Trend</th>
+          <th>This period</th>
+          <th class="then">Next</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name"><b>Policy data feed</b></td>
+          <td class="says"><span class="mark bad"></span>Off track</td>
+          <td class="goes"><span class="mark bad" data-shape="triangle-down"></span>Worse</td>
+          <td>Covers <b>home policies only</b></td>
+          <td>New date or weekly file</td>
+        </tr>
+        <tr>
+          <td class="name"><b>Training</b></td>
+          <td class="says"><span class="mark mid"></span>At risk</td>
+          <td class="goes"><span class="mark bad" data-shape="triangle-down"></span>Worse</td>
+          <td><b>Two of five sessions</b> moved</td>
+          <td>Run both online</td>
+        </tr>
+        <tr>
+          <td class="name"><b>Intake assistant</b></td>
+          <td class="says"><span class="mark good"></span>On track</td>
+          <td class="goes"><span class="mark good" data-shape="triangle"></span>Better</td>
+          <td>Reads all four forms; <b>2.1% errors</b></td>
+          <td>Damage photos, 27&nbsp;Feb</td>
+        </tr>
+        <tr>
+          <td class="name"><b>Draft assessments</b></td>
+          <td class="says"><span class="mark good"></span>On track</td>
+          <td class="goes"><span class="mark good" data-shape="triangle"></span>Better</td>
+          <td><b>40 more adjusters</b> started</td>
+          <td>Compare the quality</td>
+        </tr>
+        <tr>
+          <td class="name"><b>Controls and audit</b></td>
+          <td class="says"><span class="mark good"></span>On track</td>
+          <td class="goes"><span class="mark" data-shape="dash"></span>Same</td>
+          <td>Internal audit signed off the plan</td>
+          <td>200 claims by 20 Feb</td>
+        </tr>
+        <tr>
+          <td class="name"><b>Rollout planning</b></td>
+          <td class="says"><span class="mark good"></span>On track</td>
+          <td class="goes"><span class="mark" data-shape="dash"></span>Same</td>
+          <td>All nine regions named a contact</td>
+          <td>Agree the order</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="side">
+      <div>
+        <div class="label">Milestones</div>
+        <div class="date quiet">
+          <span class="when">12 Jan</span><span class="mark done" data-shape="diamond"></span
+          ><span class="what">Pilot live</span><span>Done</span>
+        </div>
+        <div class="date quiet">
+          <span class="when">9 Feb</span><span class="mark done" data-shape="diamond"></span
+          ><span class="what">Second team live</span><span>Done</span>
+        </div>
+        <div class="date">
+          <span class="when">20 Feb</span><span class="mark next" data-shape="diamond"></span
+          ><span class="what">First audit sample</span><span>Next</span>
+        </div>
+        <div class="date">
+          <span class="when">27 Feb</span><span class="mark bad" data-shape="diamond"></span
+          ><span class="what">Policy data, all products</span><span class="late">Late</span>
+        </div>
+        <div class="date">
+          <span class="when">16 Mar</span><span class="mark mid" data-shape="diamond"></span
+          ><span class="what">Rollout in three regions</span><span>At risk</span>
+        </div>
+      </div>
+      <div>
+        <div class="label">Top risks</div>
+        <div class="risk">
+          <span class="mark bad"></span>
+          <p>
+            <b>Cover checked by hand</b> costs a third of the hours saved, so take the weekly file
+          </p>
+        </div>
+        <div class="risk">
+          <span class="mark mid"></span>
+          <p><b>Untrained teams go first,</b> so change the order of regions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ask">
+    <div class="label">Decisions needed</div>
+    <div>1. <b>Take the weekly file</b> if there is no firm date by 18 Feb</div>
+    <div>2. <b>Hold the rollout</b> at three regions</div>
+  </div>
+  <div class="foot">
+    Source: Larkspur Mutual program office, 13 February 2026. Hours are measured against the 2025
+    time study.
+  </div>
+</section>

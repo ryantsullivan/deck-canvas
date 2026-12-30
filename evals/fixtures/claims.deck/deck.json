@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "title": "Faster claims at Larkspur Mutual",
+  "thought": "Automating intake in both queues by Q3 frees 1,900 hours a quarter",
+  "pack": {
+    "name": "neutral",
+    "version": "0.1.0"
+  },
+  "slides": [
+    "s-cover",
+    "s-why",
+    "s-hours",
+    "s-teams",
+    "s-plan",
+    "s-ask"
+  ],
+  "purpose": "preread"
+}

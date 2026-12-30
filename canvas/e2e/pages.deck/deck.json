@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "title": "Three pages in rows and columns",
+  "pack": { "name": "neutral", "version": "0.1.0" },
+  "slides": ["s-status", "s-journey", "s-swimlane"],
+  "mode": "direct",
+  "review": "draft"
+}

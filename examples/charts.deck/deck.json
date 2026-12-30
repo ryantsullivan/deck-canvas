@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "title": "Chart kinds",
+  "pack": {
+    "name": "neutral"
+  },
+  "slides": [
+    "s-bridge",
+    "s-funnel",
+    "s-points",
+    "s-change"
+  ],
+  "mode": "auto",
+  "review": "draft"
+}

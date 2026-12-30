@@ -1,0 +1,31 @@
+[
+  [
+    "new_deck",
+    {
+      "path": "decks/claims.deck",
+      "title": "Faster claims"
+    }
+  ],
+  [
+    "set_storyline",
+    {
+      "path": "decks/claims.deck",
+      "thought": "Automating intake in both queues frees 1,900 hours a quarter",
+      "slides": [
+        {
+          "id": "$cover",
+          "title": "Faster claims"
+        },
+        {
+          "title": "Claims wait nine days before anyone reads them"
+        },
+        {
+          "title": "A shared checklist frees 1,900 hours a quarter"
+        },
+        {
+          "title": "We ask for 85,000 to pilot it in the motor queue from February"
+        }
+      ]
+    }
+  ]
+]

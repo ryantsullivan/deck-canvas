@@ -1,0 +1,2224 @@
+/* The deck canvas's own layout on top of @canvas/design. Classes start with `dk-`. */
+
+/* The page fills the window: the rails and the stage scroll on their own, so the slide stays put. */
+.dc-shell {
+  display: flex;
+  flex-direction: column;
+  /* What is selected on a slide: it stands out from white and from dark slides, in both themes. */
+  --dk-pick: #3478d4;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.dc-shell > .dc-body {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) minmax(12rem, 18rem);
+  gap: 0;
+  padding: 0;
+}
+
+.dc-shell .dc-rail {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* The slide is as wide as the stage lets it be, or as the person chose. */
+.dk-stage {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+  /* Two fingers zoom the slide, not the page. */
+  touch-action: pan-x pan-y;
+  padding: var(--space-4) var(--space-5);
+  outline: none;
+  --dk-width: min(100cqw, 100cqh * 16 / 9);
+}
+
+/* Room for the review bar, which floats over the foot of the stage. */
+.dk-stage[data-room]:not(:has(~ :is(.dk-data, .dk-notes))) {
+  padding-bottom: 4.5rem;
+}
+
+/* A number cited from facts.json: only while editing, never in the talk or in a file. The line takes
+   the fill of this span, and the number inside has its own. */
+.dk-stage .dk-fact {
+  fill: rgb(128 128 128 / 55%);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.dk-stage[data-pair] {
+  /* Two slides, one above the other, with the words between them. */
+  --dk-width: min(100cqw, (50cqh - var(--space-6)) * 16 / 9);
+}
+
+.dk-stage[data-zoomed] {
+  --dk-width: calc(var(--dk-zoom) * 1280px);
+}
+
+.dk-slide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.07),
+    0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+/* Where the system's own colors leave shadows out. */
+@media (forced-colors: active) {
+  .dk-slide {
+    outline: 1px solid CanvasText;
+  }
+}
+
+.dk-slide svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A press with Shift adds to what is selected; it does not pick words on the way. */
+.dk-editor,
+.dk-filmstrip {
+  user-select: none;
+}
+
+/* What a mouse press on the slide does is ours; in a field it picks words. */
+.dk-editor textarea {
+  user-select: text;
+}
+
+.dk-slide-problem {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--color-text-muted);
+}
+
+.dk-filmstrip {
+  padding: 12px;
+}
+
+.dk-filmstrip ol {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.dk-filmstrip li {
+  position: relative;
+}
+
+.dk-filmstrip li[data-skipped] .dk-slide {
+  opacity: 0.35;
+}
+
+.dk-filmstrip li[data-skipped] .dk-thumb-n {
+  text-decoration: line-through;
+}
+
+.dk-filmstrip li[data-drop]::before {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  right: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
+}
+
+.dk-filmstrip li[data-drop='after']::before {
+  bottom: -7px;
+}
+
+.dk-filmstrip li[data-drop='before']::before {
+  top: -7px;
+}
+
+.dk-thumb-menu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.dk-filmstrip li:hover .dk-thumb-menu,
+.dk-filmstrip li:focus-within .dk-thumb-menu,
+.dk-thumb-menu:has([data-state='open']) {
+  opacity: 1;
+}
+
+.dk-thumb {
+  /* Clear of New slide, which stays at the foot of the list. */
+  scroll-margin-bottom: 3.25rem;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: start;
+  gap: 6px;
+  width: 100%;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dk-thumb .dk-slide {
+  overflow: hidden;
+  /* Its size does not depend on what is in it, so one out of view costs the browser nothing. */
+  content-visibility: auto;
+  border-radius: var(--radius-sm);
+  transition: box-shadow var(--duration-fast) var(--easing-standard);
+}
+
+.dk-thumb:hover .dk-slide {
+  box-shadow: 0 0 0 2px var(--color-border-strong);
+}
+
+/* An outline too, for where the system's own colours leave shadows out. */
+/* Picked with the open one, for what is done to all of them. */
+.dk-thumb[data-picked] .dk-slide {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  outline-offset: 1px;
+}
+
+.dk-dragged {
+  position: fixed;
+  top: -100px;
+  left: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-family: var(--font-sans);
+  font-size: var(--size-sm);
+}
+
+.dk-thumb[aria-current='true'] .dk-slide {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+.dk-thumb[aria-current='true'] .dk-thumb-n {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.dk-new-slide {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--space-1);
+  margin: 0 -12px -12px;
+  padding: var(--space-2) 12px;
+  background: var(--color-canvas);
+}
+
+.dk-new-slide .dc-button:first-child {
+  flex: 1;
+}
+
+/* A tooltip never takes a click meant for what it lies over. */
+[data-radix-popper-content-wrapper]:has(> .dc-tooltip) {
+  pointer-events: none;
+}
+
+.dk-thumb-n {
+  padding-top: 2px;
+  font-size: var(--size-xs);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* In the place of a deck that a link does not lead to. */
+.dk-unopened {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  text-align: center;
+}
+
+.dk-unopened h1 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--size-h2);
+  font-weight: 600;
+}
+
+.dk-unopened p {
+  max-width: 32rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.dk-unopened a {
+  margin-top: var(--space-3);
+  text-decoration: none;
+}
+
+.dk-starter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: var(--size-sm);
+}
+
+.dk-starter p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.dk-starter div,
+.dk-empty-slide div,
+.dk-no-slides div {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dk-empty-slide {
+  margin: 0 auto auto;
+  padding-top: var(--space-4);
+  font-size: var(--size-sm);
+  text-align: center;
+}
+
+.dk-stage:has(.dk-empty-slide) .dk-editor {
+  margin-bottom: 0;
+}
+
+.dk-empty-slide p {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.dk-empty-slide div {
+  justify-content: center;
+}
+
+.dk-no-slides {
+  margin: auto;
+  text-align: center;
+}
+
+.dk-no-slides h2 {
+  margin: 0;
+  font-size: var(--size-body);
+  font-weight: 600;
+}
+
+.dk-no-slides p {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.dk-no-slides div {
+  justify-content: center;
+}
+
+/* The deck on its way: the slide's place, which appears only if it takes a while. */
+.dk-opening {
+  width: var(--dk-width);
+  aspect-ratio: 16 / 9;
+  flex: none;
+  margin: auto;
+  border-radius: 2px;
+  background: var(--color-surface);
+  opacity: 0;
+  animation: dk-opening 1.6s ease-in-out 0.3s infinite alternate;
+}
+
+@keyframes dk-opening {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-opening {
+    opacity: 0.6;
+    animation: none;
+  }
+}
+
+.dk-empty {
+  margin: auto;
+  color: var(--color-text-muted);
+}
+
+.dk-editor {
+  position: relative;
+  flex: none;
+  width: var(--dk-width);
+  margin: auto;
+  outline: none;
+}
+
+.dk-editor[data-ring]:has(.dk-catch:focus) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* It has the keys but shows nothing. An input method puts its choices beside it. */
+.dk-catch {
+  position: absolute;
+  overflow: hidden;
+  outline: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dk-catch[data-composing] {
+  opacity: 1;
+  line-height: 1.2;
+}
+
+.dk-overlay {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.dk-claude {
+  position: absolute;
+  outline: 2px solid var(--color-claude);
+  outline-offset: 2px;
+  pointer-events: none;
+  animation: dk-claude-breathe 2.4s ease-in-out infinite;
+}
+
+.dk-thumb[data-claude] .dk-slide {
+  outline: 2px solid var(--color-claude);
+  outline-offset: -2px;
+}
+
+@keyframes dk-claude-breathe {
+  50% {
+    outline-color: color-mix(in srgb, var(--color-claude) 45%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-claude {
+    animation: none;
+  }
+}
+
+.dk-selection {
+  position: absolute;
+  outline: 1.5px solid var(--dk-pick);
+  pointer-events: none;
+}
+
+.dk-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  background: #fff;
+  border: 1.5px solid var(--dk-pick);
+  border-radius: 2px;
+  pointer-events: auto;
+}
+
+.dk-handle-nw {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+
+.dk-handle-ne {
+  right: 0;
+  top: 0;
+  cursor: nesw-resize;
+}
+
+.dk-handle-sw {
+  left: 0;
+  bottom: 0;
+  cursor: nesw-resize;
+}
+
+.dk-handle-se {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+}
+
+/* A side, pulled to change one way only: a short bar in the middle of it. */
+.dk-handle:is(.dk-handle-n, .dk-handle-s) {
+  left: 50%;
+  width: 18px;
+  height: 7px;
+  margin: -3.5px -9px;
+  border-radius: 4px;
+  cursor: ns-resize;
+}
+
+.dk-handle:is(.dk-handle-e, .dk-handle-w) {
+  top: 50%;
+  width: 7px;
+  height: 18px;
+  margin: -9px -3.5px;
+  border-radius: 4px;
+  cursor: ew-resize;
+}
+
+.dk-handle-n {
+  top: 0;
+}
+
+.dk-handle-e {
+  right: 0;
+}
+
+.dk-handle-s {
+  bottom: 0;
+}
+
+.dk-handle-w {
+  left: 0;
+}
+
+/* Around several things, which are resized together. */
+.dk-several {
+  position: absolute;
+  outline: 1.5px dashed var(--dk-pick);
+  pointer-events: none;
+}
+
+/* Too small a side leaves its middle for the pointer to pick up. */
+:is(.dk-selection, .dk-several) {
+  container-type: size;
+}
+
+@container (max-width: 48px) {
+  .dk-handle:is(.dk-handle-n, .dk-handle-s) {
+    display: none;
+  }
+}
+
+@container (max-height: 30px) {
+  .dk-handle:is(.dk-handle-e, .dk-handle-w) {
+    display: none;
+  }
+}
+
+/* What a press would select. */
+.dk-hover {
+  position: absolute;
+  outline: 1.5px solid color-mix(in srgb, var(--dk-pick) 50%, transparent);
+  pointer-events: none;
+}
+
+.dk-overlay[data-over='other'] {
+  cursor: pointer;
+}
+
+.dk-overlay[data-over='picked'] {
+  cursor: move;
+}
+
+/* An end of a line, pulled to what it joins. */
+.dk-end {
+  border-radius: 50%;
+  cursor: crosshair;
+}
+
+.dk-retype {
+  position: absolute;
+  outline: 1.5px solid var(--dk-pick);
+  cursor: text;
+}
+
+/* The words of a slide are set in its own fonts as they are, without the choices the page makes for
+   its own text, which are a little wider than what the deck model measures. */
+.dk-slide svg,
+.dk-retype {
+  font-feature-settings: normal;
+  font-variant: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+.dk-words {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typing in place. The measures are the deck model's (crates/deck-model/src/fit.rs), so the words
+   stay where they are when typing begins and ends. */
+.dk-typing {
+  flex: none;
+  width: 100%;
+  outline: none;
+  line-height: 1.2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-rendering: geometricPrecision;
+  user-select: text;
+}
+
+/* The slide is its own colours in either theme, so what is picked on it shows the same. */
+.dk-typing::selection,
+.dk-typing *::selection {
+  background: color-mix(in srgb, var(--dk-pick) 28%, transparent);
+}
+
+/* Each line runs the way its first letter does. */
+.dk-typing > * {
+  unicode-bidi: plaintext;
+  position: relative;
+  top: var(--dk-lift);
+}
+
+/* Words that are all written from the right begin there. */
+.dk-typing[data-from-right] {
+  text-align: right !important;
+}
+
+.dk-typing[data-empty][data-hint] > :first-child:not([data-level])::before,
+.dk-typing[data-empty][data-hint] > [data-level]::after {
+  content: var(--dk-hint);
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* A first bullet waits in front of the hint. */
+.dk-typing[data-empty][data-hint] > [data-level]::before {
+  opacity: 0.55;
+}
+
+.dk-typing[data-empty][data-hint] > [data-level]::after {
+  left: var(--dk-in-by);
+  top: calc(var(--dk-in) * 3 / 72);
+}
+
+.dk-typing b {
+  font-weight: 700;
+}
+
+.dk-typing [data-accent] {
+  color: var(--dk-accent);
+}
+
+.dk-typing [data-cites] {
+  text-decoration: underline;
+  text-decoration-color: rgb(128 128 128 / 55%);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.dk-typing [data-level] {
+  --dk-level: 1;
+  /* As far in as the deck model has it, which is more for large text. */
+  --dk-in-by: var(--dk-step, max(var(--dk-in) * 0.25, 1em));
+  padding-left: calc(var(--dk-in-by) * var(--dk-level));
+}
+
+/* Words in rows and columns have the room between paragraphs that the house style gives them. */
+.dk-typing[data-flow] > * + * {
+  margin-top: var(--dk-gap);
+}
+
+/* Three points before a bullet, and before what comes after a list. */
+.dk-typing:not([data-flow]) [data-level],
+.dk-typing:not([data-flow]) [data-level] + * {
+  margin-top: calc(var(--dk-in) * 3 / 72);
+}
+
+/* The bullet takes no room of its own, so centred words are centred without it. */
+.dk-typing [data-level]::before {
+  content: '•';
+  display: inline-block;
+  width: calc(var(--dk-in-by) - var(--dk-in) * 0.05);
+  margin-left: calc(var(--dk-in) * 0.05 - var(--dk-in-by));
+  font-weight: 400;
+  text-align: left;
+}
+
+.dk-typing [data-level='2'] {
+  --dk-level: 2;
+}
+
+.dk-typing [data-level='3'] {
+  --dk-level: 3;
+}
+
+.dk-typing [data-level='4'] {
+  --dk-level: 4;
+}
+
+.dk-typing [data-level='5'] {
+  --dk-level: 5;
+}
+
+.dk-typing [data-level='6'] {
+  --dk-level: 6;
+}
+
+.dk-typing [data-level='7'] {
+  --dk-level: 7;
+}
+
+.dk-typing [data-level='8'] {
+  --dk-level: 8;
+}
+
+.dk-typing [data-level='9'] {
+  --dk-level: 9;
+}
+
+/* A label of a diagram is typed on paper of its own, over the drawing. */
+.dk-relabel {
+  box-sizing: border-box;
+  resize: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  line-height: 1.2;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.dc-statusbar .dc-status-right {
+  margin-left: auto;
+}
+
+.dk-zoom {
+  display: flex;
+  align-items: center;
+}
+
+.dk-zoom .dc-button {
+  min-width: 4.5rem;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dk-comments[hidden] {
+  display: none;
+}
+
+.dk-comments {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.dk-comments-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dk-comments-actions .dc-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.dk-threads {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dk-comments-empty {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+.dk-compose {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dk-suggestions {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) 0;
+}
+
+.dk-suggestions-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.dk-suggestions-head h2 {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+.dk-suggestions-all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.dk-suggestion-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* The design system floats these cards beside a line of text; in this rail they stack. */
+.dk-suggestion-list .dc-suggestion-card {
+  position: static;
+  width: auto;
+}
+
+/* A change that can no longer go in can only be rejected. */
+.dk-stale .dc-suggestion-accept {
+  display: none;
+}
+
+.dk-suggested {
+  flex: none;
+  width: var(--dk-width);
+  margin: var(--space-3) auto auto;
+}
+
+.dk-stage[data-pair] .dk-editor {
+  margin-bottom: 0;
+}
+
+.dk-suggested figcaption {
+  margin-bottom: var(--space-2);
+  font-size: var(--size-sm);
+  color: var(--color-claude);
+}
+
+.dk-suggested .dk-slide {
+  outline: 2px solid color-mix(in srgb, var(--color-claude) 55%, transparent);
+}
+
+/* What a suggestion changes, on the slide as suggested. */
+.dk-marked {
+  position: relative;
+}
+
+.dk-mark[data-meant] {
+  border-style: solid;
+}
+
+[data-change][data-meant] {
+  outline: 2px solid var(--color-claude);
+  outline-offset: -1px;
+}
+
+.dk-mark {
+  position: absolute;
+  margin: -3px;
+  padding: 3px;
+  box-sizing: content-box;
+  border: 2px dashed var(--color-claude);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .dk-compare {
+    display: none;
+  }
+}
+
+.dk-compare[aria-pressed='true'] {
+  background: var(--color-surface-active);
+  color: var(--color-text);
+}
+
+.dk-thumb[data-suggested] {
+  border: 1px dashed var(--color-claude);
+}
+
+.dk-thumb-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--color-claude);
+}
+
+.dk-thumb-said {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 1px;
+  margin-top: 4px;
+  font-size: 10px;
+}
+
+/* The mark of an open comment, above the corner of what it is on. */
+/* The way to all files stays on one line beside a long title. For every canvas with the next change
+   of the shared top bar. */
+.dc-breadcrumb-home {
+  flex: none;
+  white-space: nowrap;
+}
+
+.dk-marks {
+  display: contents;
+}
+
+.dk-comment-mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px 12px 3px 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 11px/1 var(--font-sans);
+  box-shadow: var(--shadow-md);
+  transform: translate(-100%, -100%);
+  cursor: pointer;
+}
+
+.dk-comment-mark:hover {
+  background: var(--color-surface-hover);
+}
+
+.dk-comment-mark[data-claude] {
+  color: var(--color-claude);
+}
+
+.dk-comment-mark[data-inside] {
+  transform: translate(-100%, 0);
+}
+
+.dk-comment-mark[data-whole] {
+  top: 6px;
+  right: 6px;
+  transform: none;
+}
+
+.dk-fill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.dk-suggestions-all .dc-button,
+.dk-comments-actions .dc-button {
+  white-space: nowrap;
+}
+
+.dk-note {
+  margin: 0;
+  padding: 0 var(--space-3);
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+.dk-storyline {
+  flex: none;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: var(--space-4) 0 var(--space-8);
+}
+
+.dk-storyline textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+}
+
+.dk-storyline textarea:hover {
+  border-color: var(--color-border);
+}
+
+.dk-storyline textarea:focus {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+  outline: none;
+}
+
+.dk-storyline textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.dk-thought {
+  display: block;
+  margin-bottom: var(--space-6);
+}
+
+.dk-thought span {
+  display: block;
+  padding-left: var(--space-2);
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+}
+
+.dk-storyline .dk-thought textarea {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.dk-storyline ol {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+}
+
+.dk-storyline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr auto;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 0;
+}
+
+.dk-story-n {
+  padding: calc(var(--space-2) + 1px) var(--space-2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.dk-story-n[draggable='true'] {
+  cursor: grab;
+}
+
+.dk-storyline li[data-current] .dk-story-n {
+  color: var(--color-accent);
+}
+
+.dk-storyline li[data-skipped] textarea {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.dk-storyline li[data-drop]::before {
+  content: '';
+  position: absolute;
+  inset-inline: 2.25rem 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
+}
+
+.dk-storyline li[data-drop='after']::before {
+  bottom: -1px;
+}
+
+.dk-storyline li[data-drop='before']::before {
+  top: -1px;
+}
+
+/* A colour no pack uses for its slides, so guides never look like part of one. */
+.dk-guide {
+  --dk-guide: #d6409f;
+  position: absolute;
+  pointer-events: none;
+  border: 0 solid var(--dk-guide);
+}
+
+.dk-guide[data-kind='line'][data-axis='x'] {
+  border-left-width: 1px;
+}
+
+.dk-guide[data-kind='line'][data-axis='y'] {
+  border-top-width: 1px;
+}
+
+/* An equal gap: a line across it with a bar at each end. */
+.dk-guide[data-kind='gap'][data-axis='x'] {
+  border-inline-width: 1px;
+  min-height: 9px;
+  margin-top: -4.5px;
+  background: linear-gradient(var(--dk-guide), var(--dk-guide)) center / 100% 1px no-repeat;
+}
+
+.dk-guide[data-kind='gap'][data-axis='y'] {
+  border-block-width: 1px;
+  min-width: 9px;
+  margin-left: -4.5px;
+  background: linear-gradient(var(--dk-guide), var(--dk-guide)) center / 1px 100% no-repeat;
+}
+
+/* Where a dragged box goes between two others. */
+.dk-drop {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+  background: var(--dk-pick);
+}
+
+.dk-drop[data-axis='x'] {
+  min-width: 3px;
+  margin-left: -1.5px;
+}
+
+.dk-drop[data-axis='y'] {
+  min-height: 3px;
+  margin-top: -1.5px;
+}
+
+/* The icon picker: IconPicker.tsx counts on ten icons a row. */
+.dk-options {
+  display: grid;
+  gap: 2px;
+  max-height: min(360px, 50vh);
+  overflow-y: auto;
+  padding: var(--space-2);
+}
+
+.dk-options:empty {
+  display: none;
+}
+
+.dk-options [role='option'] {
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+
+.dk-options [aria-selected='true'] {
+  background: var(--color-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+.dk-icons .dk-options {
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.dk-icons [role='option'] {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+}
+
+.dk-layouts {
+  top: 8vh;
+  width: min(920px, calc(100vw - 2 * var(--space-4)));
+}
+
+.dk-layouts .dk-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  max-height: 72vh;
+}
+
+.dk-layouts [role='option'] {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  padding: var(--space-2);
+  font-size: var(--size-sm);
+}
+
+.dk-layouts .dk-slide {
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-1);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.dk-layouts .dk-slide svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dk-layouts strong,
+.dk-packs strong {
+  font-weight: 500;
+}
+
+.dk-layouts [role='option'] > span {
+  color: var(--color-text-muted);
+  font-size: var(--size-xs);
+}
+
+.dk-packs [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-2);
+  font-size: var(--size-md);
+}
+
+.dk-packs [role='option'] > span,
+.dk-packs em {
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-style: normal;
+}
+
+.dk-packs em {
+  margin-left: auto;
+}
+
+.dk-pack-colors {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.dk-pack-colors i {
+  width: 12px;
+  height: 20px;
+}
+
+.dk-look .dc-property + .dc-property {
+  margin-top: var(--space-2);
+}
+
+.dk-look-lost:not(:empty) {
+  margin: var(--space-2) 0 0;
+}
+
+.dk-look-lost:empty {
+  margin: 0;
+}
+
+.dk-look button {
+  justify-content: space-between;
+  min-width: 0;
+  /* As the fields below, which it stands in line with. */
+  height: 28px;
+  font-weight: 400;
+}
+
+.dk-look button svg {
+  color: var(--color-text-muted);
+}
+
+.dk-look-value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dk-icons path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dk-kind {
+  flex: none;
+  fill: currentColor;
+}
+
+.dk-kind [data-soft] {
+  opacity: 0.45;
+}
+
+.dk-kind :is([data-line], [data-ring]) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.dk-kind [data-ring] {
+  stroke-width: 4;
+}
+
+.dk-kind-now {
+  min-width: 0;
+}
+
+.dk-kind-now > :last-child {
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+.dk-properties,
+.dk-tweaks {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dk-properties h2,
+.dk-tweaks h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+.dk-properties fieldset,
+.dk-tweaks fieldset {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dk-tweaks ul {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dk-knob {
+  font-size: var(--size-sm);
+}
+
+.dk-knob-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dk-knob-head label {
+  flex: 1;
+  min-width: 0;
+}
+
+.dk-knob-head output {
+  font-variant-numeric: tabular-nums;
+}
+
+.dk-knob-where {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+}
+
+textarea.dc-field {
+  height: auto;
+  min-height: 28px;
+  padding: var(--space-1) var(--space-2);
+  field-sizing: content;
+  resize: none;
+}
+
+.dk-segments label:has(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.dk-segments label {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.dk-segments input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.dk-segments {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-active);
+}
+
+.dk-segments label {
+  flex: 1;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.dk-segments label:hover {
+  color: var(--color-text);
+}
+
+.dk-segments label:has(:checked) {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+}
+
+fieldset:disabled .dk-segments {
+  opacity: 0.5;
+}
+
+.dk-aligns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.dk-alt {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.dk-place {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.dk-inches {
+  position: relative;
+  font-size: var(--size-xs);
+}
+
+.dk-inches span {
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.dk-inches .dc-field + span {
+  right: 7px;
+  left: auto;
+  color: var(--color-text-faint);
+}
+
+.dk-inches .dc-field {
+  padding: 0 20px 0 23px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The stage, and under it the cells of the selected chart or table. */
+.dk-center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.dk-center > .dk-stage {
+  flex: 1;
+  min-height: 0;
+}
+
+.dk-data {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  max-height: min(45%, 20rem);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* The rows end above the review bar, in a panel that is taller by as much. */
+.dc-shell:has(.dc-review-bar) .dk-data {
+  max-height: min(62%, 24.5rem);
+  padding-bottom: 4.5rem;
+}
+
+.dk-data header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dk-data h2 {
+  margin: 0;
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+.dk-data-actions {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.dk-held {
+  display: contents;
+}
+
+.dk-data-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.dk-data-cells {
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-3);
+}
+
+.dk-data table {
+  border-collapse: collapse;
+}
+
+.dk-data td {
+  padding: 0;
+  border: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.dk-cell {
+  display: block;
+  box-sizing: border-box;
+  field-sizing: content;
+  /* As wide as its column, which a longer word above or below it may set. */
+  min-width: max(7rem, 100%);
+  max-width: 24rem;
+  height: 100%;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  outline: none;
+  resize: none;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dk-cell[data-heading] {
+  font-weight: 600;
+}
+
+.dk-cell[aria-invalid] {
+  text-decoration: underline wavy var(--color-danger);
+}
+
+.dk-cell:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -1px;
+}
+
+.dk-notes {
+  flex: none;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.dc-shell:has(.dc-review-bar) .dk-notes {
+  padding-bottom: 4.5rem;
+}
+
+.dk-notes-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  field-sizing: content;
+  min-height: 4.75rem;
+  max-height: 12rem;
+  padding: var(--space-3);
+  border: 0;
+  outline: none;
+  resize: none;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.dk-notes-field:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-focus);
+}
+
+/* The picked part of a diagram, inside the outline of the whole. */
+.dk-part {
+  position: absolute;
+  outline: 1.5px dashed var(--dk-pick);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.dk-retype[data-label] {
+  overflow: hidden;
+  outline-offset: 2px;
+}
+
+/* Presenting: the slides over everything, on black, whatever the theme. */
+.dk-show {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  outline: none;
+  cursor: none;
+  user-select: none;
+}
+
+.dk-show[data-awake],
+.dk-show:has(.dk-show-controls:focus-within) {
+  cursor: default;
+}
+
+.dk-show-slides {
+  position: relative;
+  overflow: hidden;
+  width: min(100vw, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+}
+
+.dk-show-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.dk-show-slide[data-state='on'] {
+  visibility: visible;
+  z-index: 1;
+}
+
+.dk-show-slide .dk-slide {
+  box-shadow: none;
+}
+
+/* What appears on a step fades in; what goes back is gone at once. */
+.dk-show-slide [data-id] {
+  transition: opacity 250ms ease;
+}
+
+.dk-show-slide[data-transition='fade'][data-state='on'] {
+  animation: dk-show-fade var(--dk-ms) ease;
+}
+
+.dk-show-slide[data-transition='fade'][data-state='left'] {
+  animation: dk-show-stay var(--dk-ms);
+}
+
+.dk-show-slide[data-transition='push'][data-state='on'] {
+  animation: dk-show-in var(--dk-ms) ease;
+}
+
+.dk-show-slide[data-transition='push'][data-state='left'] {
+  animation: dk-show-out var(--dk-ms) ease;
+}
+
+.dk-show-slides[data-way='back'] {
+  --dk-way: -1;
+}
+
+@keyframes dk-show-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dk-show-stay {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes dk-show-in {
+  from {
+    transform: translateX(calc(var(--dk-way, 1) * 100%));
+  }
+}
+
+@keyframes dk-show-out {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: visible;
+    transform: translateX(calc(var(--dk-way, 1) * -100%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-show-slide {
+    animation: none !important;
+  }
+}
+
+.dk-show-blank {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #000;
+}
+
+.dk-show-blank[data-color='white'] {
+  background: #fff;
+}
+
+.dk-show-controls {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: max-content;
+  max-width: 96vw;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 150ms ease;
+}
+
+.dk-show[data-awake] .dk-show-controls,
+.dk-show-controls:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dk-show-count {
+  padding: 0 var(--space-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dk-show-controls button {
+  white-space: nowrap;
+}
+
+.dk-show-controls p {
+  max-width: 24rem;
+  margin: 0;
+  padding: 0 var(--space-2);
+  border-left: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.dk-pointer {
+  position: absolute;
+  z-index: 2;
+  width: 1.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e5281e;
+  box-shadow:
+    0 0 0 2px rgb(255 255 255 / 0.85),
+    0 0 12px 4px rgb(229 40 30 / 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.dk-show[data-pointing] .dk-show-slides {
+  cursor: none;
+}
+
+/* The presenter view: the slide on screen, the next one beside it, and the notes under them. */
+.dk-presenter {
+  box-sizing: border-box;
+  display: grid;
+  grid-template:
+    'head head' auto
+    'gone gone' auto
+    'now next' auto
+    'notes notes' minmax(6rem, 1fr)
+    'foot foot' auto / minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-3) var(--space-5);
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--space-4) var(--space-5);
+}
+
+.dk-presenter header,
+.dk-presenter footer,
+.dk-presenter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dk-presenter header {
+  grid-area: head;
+}
+
+.dk-presenter footer {
+  grid-area: foot;
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+}
+
+.dk-presenter-clock {
+  font-size: var(--size-h1);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.dk-presenter-time {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dk-presenter-gone {
+  grid-area: gone;
+  margin: 0;
+  color: var(--color-warning);
+}
+
+.dk-presenter-now {
+  grid-area: now;
+  /* The slide gives way to the notes in a low window. */
+  max-width: calc((100vh - 20rem) * 16 / 9);
+  min-width: 16rem;
+}
+
+.dk-presenter-next {
+  grid-area: next;
+}
+
+.dk-presenter h2 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+.dk-presenter-slide {
+  position: relative;
+}
+
+.dk-presenter-slide[data-pointing] {
+  cursor: none;
+}
+
+.dk-presenter-slide [data-id] {
+  transition: opacity 250ms ease;
+}
+
+.dk-presenter-blank {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+}
+
+.dk-presenter-controls {
+  margin-top: var(--space-2);
+}
+
+.dk-presenter-controls [aria-pressed='true'] {
+  background: var(--color-surface-active);
+}
+
+.dk-presenter-controls select {
+  width: auto;
+  flex: 1;
+}
+
+.dk-presenter-notes {
+  grid-area: notes;
+  overflow: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  line-height: 1.45;
+}
+
+.dk-presenter-notes p {
+  max-width: 60ch;
+  margin: 0 0 0.5em;
+}
+
+.dk-presenter-notes [data-bullet] {
+  display: list-item;
+  list-style: disc;
+}
+
+.dk-presenter-none {
+  color: var(--color-text-muted);
+}
+
+/* Where a field cannot grow with its words, the person makes the room. */
+@supports not (field-sizing: content) {
+  textarea.dc-field {
+    height: 3.25rem;
+  }
+
+  textarea.dc-field,
+  .dk-cell,
+  .dk-notes-field {
+    resize: vertical;
+  }
+}
+
+/* A command that cannot run now, and the chosen one, which the dark theme all but hides. */
+.dc-command-item[data-disabled='true'] {
+  opacity: 0.5;
+}
+
+.dc-command-item[data-selected='true'] {
+  background: var(--color-surface-active);
+}
+
+/* The rail fills its column; on a narrow window it opens over the slide instead. */
+.dc-rail-right > .dc-side-panel[data-mode='panel'] {
+  padding: 0 0 var(--space-5);
+  outline: none;
+}
+
+.dc-rail-right > .dc-side-panel[data-mode='panel'] > .dc-side-panel-header {
+  padding: var(--space-3) var(--space-3) var(--space-2);
+}
+
+.dc-shell:has(.dc-review-bar) .dc-panel-toggle {
+  bottom: calc(var(--space-6) + 4.5rem);
+}
+
+/* RightRail.tsx has this width too. */
+@media (max-width: 1120px) {
+  .dc-shell > .dc-body {
+    grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  }
+
+  /* It holds only what floats over the page. */
+  .dc-shell .dc-rail-right {
+    position: absolute;
+    width: 0;
+  }
+
+  /* The way to the panel floats beside the titles, not over their ends. */
+  .dk-storyline {
+    padding-right: 5.5rem;
+  }
+
+  /* Nor over the speaker notes. */
+  .dc-shell:has(.dc-panel-toggle) .dk-notes {
+    padding-right: 7.5rem;
+  }
+
+  .dk-page-notes {
+    position: fixed;
+    left: var(--space-4);
+    bottom: calc(var(--space-6) + var(--space-3));
+    z-index: 45;
+    max-width: min(28rem, calc(100vw - 11rem));
+  }
+
+  .dc-shell:has(.dc-review-bar) .dk-page-notes {
+    bottom: calc(var(--space-6) + 4.5rem);
+  }
+
+  .dk-page-notes .dk-note:not(:empty) {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-md);
+    color: var(--color-text);
+  }
+}
+
+@media (max-width: 640px) {
+  /* The slides are a strip under the open one, which has the whole width. */
+  .dc-shell > .dc-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .dc-shell .dc-rail-left {
+    order: 1;
+    overflow: auto hidden;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .dc-panel-toggle,
+  .dc-export,
+  .dk-page-notes {
+    bottom: calc(var(--space-6) + 6.75rem);
+  }
+
+  .dc-review-bar {
+    bottom: calc(var(--space-6) + 7rem);
+  }
+
+  .dc-shell:has(.dc-review-bar) :is(.dc-panel-toggle, .dc-export, .dk-page-notes) {
+    bottom: calc(var(--space-6) + 10.5rem);
+  }
+
+  .dc-breadcrumb-home + span {
+    display: none;
+  }
+
+  /* Only the arrow of the way back is left. */
+  .dc-breadcrumb-home {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .dc-breadcrumb-home::before {
+    content: '‹' / '';
+    display: inline-block;
+    width: 24px;
+    margin-right: 1rem;
+    font-size: 1.375rem;
+    line-height: 22px;
+    text-align: center;
+  }
+
+  .dc-topbar {
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+  }
+
+  .dk-filmstrip {
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-1) 0 var(--space-1) var(--space-2);
+  }
+
+  .dk-filmstrip ol {
+    grid-auto-flow: column;
+    grid-auto-columns: 7rem;
+    gap: var(--space-1);
+    margin: 0;
+  }
+
+  .dk-filmstrip li[data-drop]::before {
+    inset: 1.25rem auto 0 -3px;
+    width: 2px;
+    height: auto;
+  }
+
+  .dk-filmstrip li[data-drop='after']::before {
+    right: -3px;
+    left: auto;
+  }
+
+  .dk-thumb {
+    /* Clear of New slide, which stays at the end of the strip. */
+    scroll-margin: 0 4rem 0 var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .dk-stage {
+    padding: var(--space-3);
+  }
+
+  .dc-review-bar {
+    max-width: calc(100vw - 2 * var(--space-2));
+    white-space: nowrap;
+  }
+}
+
+/* In the middle of what is beside the slides, clear of New slide and its layouts. */
+@media (min-width: 641px) and (max-width: 900px) {
+  body {
+    --dc-beside-left: 172px;
+  }
+}
+
+/* Words that show where there is room, and are always there for a screen reader. */
+@media (max-width: 640px) {
+  .dk-thumb-n {
+    text-align: left;
+  }
+
+  .dk-new-slide {
+    right: 0;
+    flex-direction: column;
+    justify-content: end;
+    margin: 0 0 0 auto;
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .dk-new-slide .dc-button:first-child {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .dk-roomy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* The toolbar over what is selected. It is put in place by SelectionBar.tsx. */
+.dk-center {
+  /* The bar over the selection is a frame behind the window as that gets narrower. */
+  overflow-x: clip;
+  position: relative;
+}
+
+.dk-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: max-content;
+  /* On a phone it scrolls sideways. */
+  max-width: calc(100% - 16px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dk-bar > * {
+  flex: none;
+}
+
+.dk-bar .dc-bubble-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dk-bar > .dc-bubble-sep:first-child {
+  display: none;
+}
+
+.dk-bar-size {
+  min-width: 1.25rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dk-bar-note {
+  padding: 0 var(--space-2);
+  font-size: var(--size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.dk-paint {
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dk-paint-now {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  /* Black in the dark theme, and white in the light one, still show. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.dk-paint svg {
+  height: 14px;
+}
+
+/* At a very high zoom the window is only a few lines tall. The slide keeps a size it can be read at,
+   and the page scrolls. */
+@media (max-height: 420px) {
+  .dc-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .dc-topbar,
+  .dc-statusbar {
+    position: static;
+  }
+
+  .dk-center > .dk-stage {
+    flex: none;
+    height: max(14rem, calc(100dvh - 5rem));
+  }
+
+  /* As tall as what is beside it, and never the one that sets the height. */
+  @media (min-width: 641px) {
+    .dc-shell .dc-rail-left {
+      contain: size;
+    }
+  }
+}
+
+/* What is on or chosen, where the system's own colors leave backgrounds out. */
+@media (forced-colors: active) {
+  .dk-segments label:has(:checked),
+  .dk-compare[aria-pressed='true'],
+  .dk-presenter-controls [aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .dk-segments label:has(:checked:focus-visible),
+  .dk-compare[aria-pressed='true']:focus-visible,
+  .dk-presenter-controls [aria-pressed='true']:focus-visible {
+    outline-color: CanvasText;
+  }
+}

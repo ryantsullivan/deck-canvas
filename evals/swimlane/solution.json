@@ -1,0 +1,36 @@
+[
+  [
+    "build_slide",
+    {
+      "path": "decks/claims.deck",
+      "after": 2,
+      "layout": "exhibit",
+      "elements": [
+        {
+          "id": "e-title",
+          "zone": "title",
+          "type": "text",
+          "text": "Papers go back to the customer before an adjuster ever sees them"
+        }
+      ]
+    }
+  ],
+  [
+    "draw",
+    {
+      "path": "decks/claims.deck",
+      "slide": 3,
+      "element": "e-lanes",
+      "zone": "main",
+      "module": "lanes",
+      "source": "export default function F({ tokens }) {\n  return (\n    <svg viewBox=\"0 0 1213 470\">\n      <g id=\"lane-customer\" anchor=\"Customer lane\">\n        <text id=\"customer-label\" x={0} y={80} fontSize={18} fontWeight=\"bold\">Customer</text>\n        <rect x={180} y={40} width={240} height={80} fill=\"none\" stroke={tokens.structure} strokeWidth={2} />\n        <text id=\"customer-step\" x={300} y={86} textAnchor=\"middle\" fontSize={17}>Report claim</text>\n      </g>\n      <g id=\"lane-intake\" anchor=\"Intake team lane\">\n        <text id=\"intake-label\" x={0} y={230} fontSize={18} fontWeight=\"bold\">Intake team</text>\n        <rect x={500} y={190} width={240} height={80} fill=\"none\" stroke={tokens.structure} strokeWidth={2} />\n        <text id=\"intake-step\" x={620} y={236} textAnchor=\"middle\" fontSize={17}>Check papers</text>\n      </g>\n      <g id=\"lane-adjuster\" anchor=\"Adjuster lane\">\n        <text id=\"adjuster-label\" x={0} y={380} fontSize={18} fontWeight=\"bold\">Adjuster</text>\n        <rect x={820} y={340} width={240} height={80} fill=\"none\" stroke={tokens.structure} strokeWidth={2} />\n        <text id=\"adjuster-step\" x={940} y={386} textAnchor=\"middle\" fontSize={17}>Assess and pay</text>\n      </g>\n    </svg>\n  );\n}\n"
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "decks/claims.deck",
+      "slide": 3
+    }
+  ]
+]

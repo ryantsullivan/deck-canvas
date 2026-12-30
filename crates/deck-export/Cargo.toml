@@ -1,0 +1,18 @@
+[package]
+name = "deck-export"
+description = "Writes a laid-out deck to files: PowerPoint with native charts first."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+crc32fast = "1"
+deck-inputs = { path = "../deck-inputs" }
+deck-model = { path = "../deck-model" }
+flate2 = "1"
+pdf-writer = "0.12"
+roxmltree = "0.20"
+serde_json.workspace = true
+svg2pdf = { version = "0.13", default-features = false, features = ["image", "text"] }

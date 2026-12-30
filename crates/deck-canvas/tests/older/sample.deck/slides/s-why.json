@@ -1,0 +1,13 @@
+{
+  "id": "s-why",
+  "layout": "title-only",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "Claims wait **nine days** before anyone reads them" },
+    {
+      "id": "e-body",
+      "zone": "main",
+      "type": "text",
+      "text": "- Intake is manual and runs in [[two queues]]\n  - each queue has its own checklist\n- Adjusters re-key the same facts three times\n- Customers call twice a week to ask where things stand"
+    }
+  ]
+}

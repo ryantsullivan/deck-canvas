@@ -1,0 +1,10 @@
+vendor/
+target/
+Cargo.lock
+canvas/dist/
+canvas/src/generated/
+canvas/playwright-report/
+canvas/test-results/
+canvas/e2e/pages.deck/slides/
+evals/fixtures/claims.deck/slides/
+evals/overflow-cut-words/s-plan.html

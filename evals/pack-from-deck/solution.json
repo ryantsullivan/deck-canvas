@@ -1,0 +1,85 @@
+[
+  [
+    "=Read",
+    {
+      "file_path": "brand-notes.md"
+    }
+  ],
+  [
+    "draft_pack",
+    {
+      "file": "past-deck.pptx",
+      "name": "larkspur",
+      "label": "Larkspur Mutual"
+    }
+  ],
+  [
+    "=Write",
+    {
+      "file_path": "packs/larkspur/pack.json",
+      "content": "{\n  \"deckPack\": 1,\n  \"name\": \"larkspur\",\n  \"label\": \"Larkspur Mutual\",\n  \"version\": \"0.1.0\",\n  \"fonts\": {\n    \"heading\": \"Georgia\",\n    \"body\": \"Arial\"\n  },\n  \"sizes\": {\n    \"title\": 28.0\n  },\n  \"roles\": {\n    \"title\": {\n      \"bold\": false,\n      \"align\": \"left\",\n      \"color\": \"text\",\n      \"font\": \"heading\",\n      \"anchor\": \"middle\"\n    },\n    \"cover-title\": {\n      \"bold\": false,\n      \"align\": \"left\",\n      \"color\": \"text\",\n      \"font\": \"heading\",\n      \"anchor\": \"middle\"\n    }\n  },\n  \"layouts\": [\n    {\n      \"name\": \"cover\",\n      \"label\": \"Cover\",\n      \"use\": \"The first slide, with the title of the deck.\",\n      \"zones\": [\n        {\n          \"name\": \"title\",\n          \"role\": \"cover-title\",\n          \"rect\": [\n            0.99,\n            2.32,\n            11.33,\n            1.6\n          ]\n        },\n        {\n          \"name\": \"lede\",\n          \"role\": \"lede\",\n          \"rect\": [\n            1.99,\n            4.25,\n            9.33,\n            1.91\n          ]\n        }\n      ],\n      \"plain\": true\n    },\n    {\n      \"name\": \"title-and-content\",\n      \"label\": \"Title and content\",\n      \"use\": \"One chart, table or short text that proves the title.\",\n      \"zones\": [\n        {\n          \"name\": \"title\",\n          \"role\": \"title\",\n          \"rect\": [\n            0.66,\n            0.3,\n            11.99,\n            1.25\n          ]\n        },\n        {\n          \"name\": \"main\",\n          \"role\": \"body\",\n          \"rect\": [\n            0.66,\n            1.75,\n            11.99,\n            4.94\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"section\",\n      \"label\": \"Section\",\n      \"use\": \"The start of a new part of the deck.\",\n      \"zones\": [\n        {\n          \"name\": \"title\",\n          \"role\": \"cover-title\",\n          \"rect\": [\n            1.05,\n            4.81,\n            11.33,\n            1.48\n          ]\n        },\n        {\n          \"name\": \"lede\",\n          \"role\": \"lede\",\n          \"rect\": [\n            1.05,\n            3.17,\n            11.33,\n            1.64\n          ]\n        }\n      ],\n      \"plain\": true\n    },\n    {\n      \"name\": \"two-columns\",\n      \"label\": \"Two columns\",\n      \"use\": \"Before and after, or two options side by side.\",\n      \"zones\": [\n        {\n          \"name\": \"title\",\n          \"role\": \"title\",\n          \"rect\": [\n            0.66,\n            0.3,\n            11.99,\n            1.25\n          ]\n        },\n        {\n          \"name\": \"left\",\n          \"role\": \"body\",\n          \"rect\": [\n            0.66,\n            1.75,\n            5.88,\n            4.94\n          ]\n        },\n        {\n          \"name\": \"right\",\n          \"role\": \"body\",\n          \"rect\": [\n            6.77,\n            1.75,\n            5.88,\n            4.94\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"title-only\",\n      \"label\": \"Title only\",\n      \"use\": \"A title over free space, for a drawing or an exhibit.\",\n      \"zones\": [\n        {\n          \"name\": \"title\",\n          \"role\": \"title\",\n          \"rect\": [\n            0.66,\n            0.3,\n            11.99,\n            1.25\n          ]\n        },\n        {\n          \"name\": \"main\",\n          \"role\": \"body\",\n          \"rect\": [\n            0.66,\n            1.75,\n            11.99,\n            5.0\n          ]\n        }\n      ]\n    }\n  ],\n  \"density\": {\n    \"words\": 120\n  }\n}"
+    }
+  ],
+  [
+    "=Write",
+    {
+      "file_path": "packs/larkspur/rules.json",
+      "content": "{\n  \"terms\": [\n    {\n      \"say\": \"Lark Claims\",\n      \"not\": [\n        \"LarkClaims\",\n        \"claims portal\"\n      ]\n    }\n  ]\n}"
+    }
+  ],
+  [
+    "=Write",
+    {
+      "file_path": "packs/larkspur/reviewer.md",
+      "content": "Is the decision we need on the first page after the cover?\n"
+    }
+  ],
+  [
+    "read_pack",
+    {
+      "pack": "larkspur"
+    }
+  ],
+  [
+    "new_deck",
+    {
+      "path": "decks/claims-2027.deck",
+      "title": "Claims plan 2027",
+      "pack": "larkspur"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/claims-2027.deck",
+      "layout": "title-and-content",
+      "elements": [
+        {
+          "id": "e-title",
+          "type": "text",
+          "zone": "title",
+          "text": "One shared form takes the re-keying out of intake"
+        },
+        {
+          "id": "e-body",
+          "type": "text",
+          "zone": "main",
+          "text": "- Today two queues use different checklists\n- Staff key the same facts into three systems\n- **From April** both queues use one form in Lark Claims"
+        }
+      ]
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "decks/claims-2027.deck",
+      "slide": 2
+    }
+  ],
+  [
+    "check",
+    {
+      "path": "decks/claims-2027.deck"
+    }
+  ]
+]

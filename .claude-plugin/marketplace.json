@@ -1,0 +1,12 @@
+{
+  "name": "deck-canvas",
+  "owner": { "name": "ryantsullivan", "url": "https://github.com/ryantsullivan" },
+  "metadata": { "description": "deck-canvas, a live slide editor for Claude Code." },
+  "plugins": [
+    {
+      "name": "deck-canvas",
+      "source": { "source": "github", "repo": "ryantsullivan/deck-canvas", "ref": "release" },
+      "description": "Build slide decks with AI in a live canvas, and export native, editable PowerPoint files."
+    }
+  ]
+}

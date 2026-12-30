@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "title": "Chart kinds",
+  "pack": {
+    "name": "neutral"
+  },
+  "slides": ["s-bridge", "s-funnel", "s-points", "s-change"]
+}

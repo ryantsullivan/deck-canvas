@@ -1,0 +1,22 @@
+name: Remember that a check passed
+description: Leaves an artifact named after the files that were checked, which scripts/ci-plan.mjs looks for.
+inputs:
+  mark:
+    description: The check's mark from the plan. Nothing is left without one.
+    required: true
+runs:
+  using: composite
+  steps:
+    - if: inputs.mark != ''
+      shell: bash
+      run: echo "$GITHUB_SHA" > "$RUNNER_TEMP/passed.txt"
+    # Without it the check only runs again another time, so a problem here fails nothing.
+    - if: inputs.mark != ''
+      continue-on-error: true
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.mark }}
+        path: ${{ runner.temp }}/passed.txt
+        overwrite: true
+        # The tools of a runner change with time, so a pass does not count for ever.
+        retention-days: 14

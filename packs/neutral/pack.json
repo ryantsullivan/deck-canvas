@@ -1,0 +1,365 @@
+{
+  "deckPack": 1,
+  "name": "neutral",
+  "label": "Neutral",
+  "version": "1.1.0",
+  "fonts": {"heading": "Inter", "body": "Inter"},
+  "sizes": {"cover-title": 40, "statement": 28, "title": 24, "lede": 16, "body": 14, "body-sm": 12, "chart": 11, "small": 9},
+  "roles": {
+    "cover-title": {"font": "heading", "size": "cover-title", "color": "text", "bold": true},
+    "title": {"font": "heading", "size": "title", "color": "text", "bold": true},
+    "statement": {"font": "heading", "size": "statement", "color": "text", "anchor": "middle"},
+    "lede": {"size": "lede", "color": "muted"},
+    "lead": {"size": "lede", "color": "text"},
+    "body": {"size": "body", "color": "text"},
+    "points": {"size": 18, "color": "text"},
+    "heading": {"size": "body", "color": "accent", "bold": true, "anchor": "bottom"},
+    "callout": {"size": "body", "color": "text", "bold": true, "anchor": "middle"},
+    "figure": {"font": "heading", "size": 66, "color": "accent", "bold": true, "anchor": "bottom"},
+    "number": {"font": "heading", "size": "statement", "color": "accent", "bold": true, "anchor": "bottom"},
+    "label": {"size": "body-sm", "color": "muted"},
+    "axis": {"size": "small", "color": "muted", "align": "center", "anchor": "middle"},
+    "small": {"size": "small", "color": "muted"},
+    "tracker": {"size": 10, "color": "accent", "bold": true}
+  },
+  "density": {"words": 220, "bold": [0, 0.25], "titleLines": 2},
+  "frames": {
+    "content": [
+      {"name": "tracker", "role": "tracker", "rect": [0.6, 0.25, 12.13, 0.25]},
+      {"name": "title", "role": "title", "rect": [0.6, 0.5, 12.13, 0.85]},
+      {"name": "lede", "role": "lede", "rect": [0.6, 1.4, 12.13, 0.5]},
+      {"name": "footnote", "role": "small", "rect": [0.6, 6.85, 12.13, 0.35]}
+    ],
+    "page": [
+      {"name": "title", "role": "title", "rect": [0.6, 0.5, 12.13, 0.85]},
+      {"name": "footnote", "role": "small", "rect": [0.6, 6.85, 12.13, 0.35]}
+    ],
+    "opening": [
+      {"name": "title", "role": "cover-title", "rect": [0.8, 2.5, 11.73, 1.5]},
+      {"name": "lede", "role": "lede", "rect": [0.8, 4.1, 11.73, 0.9]},
+      {"name": "footnote", "role": "small", "rect": [0.8, 6.6, 11.73, 0.4]}
+    ]
+  },
+  "layouts": [
+    {
+      "name": "cover",
+      "label": "Cover",
+      "use": "The first slide: the deck's title, who it is for and the date.",
+      "frame": "opening",
+      "plain": true
+    },
+    {
+      "name": "divider",
+      "label": "Divider",
+      "use": "A section break with the section's name.",
+      "plain": true,
+      "zones": [
+        {"name": "title", "role": "cover-title", "rect": [0.8, 3, 11.73, 1.3]}
+      ]
+    },
+    {
+      "name": "agenda",
+      "label": "Agenda",
+      "use": "The sections in order, with a short word on each.",
+      "frame": "page",
+      "zones": [
+        {"name": "main", "role": "lead", "rect": [0.6, 1.55, 7.2, 5.2]},
+        {"name": "rail", "role": "body", "rect": [8.4, 1.55, 4.33, 5.2]}
+      ]
+    },
+    {
+      "name": "executive-summary",
+      "label": "Executive summary",
+      "use": "The whole argument on one page, with the ask in a band at the foot.",
+      "frame": "content",
+      "zones": [
+        {"name": "main", "role": "body", "rect": [0.6, 2.0, 12.13, 3.75]},
+        {"name": "band", "role": "callout", "rect": [0.6, 5.95, 12.13, 0.75]}
+      ]
+    },
+    {
+      "name": "statement",
+      "label": "Statement",
+      "use": "One sentence that has to land, and nothing else.",
+      "zones": [
+        {"name": "title", "role": "statement", "rect": [1.4, 2.2, 10.53, 2.2]},
+        {"name": "lede", "role": "lede", "rect": [1.4, 4.6, 10.53, 0.9]},
+        {"name": "footnote", "role": "small", "rect": [0.6, 6.85, 12.13, 0.35]}
+      ]
+    },
+    {
+      "name": "quote",
+      "label": "Quote",
+      "use": "What someone said, in their words, with who said it.",
+      "zones": [
+        {"name": "tracker", "role": "tracker", "rect": [0.6, 0.25, 12.13, 0.25]},
+        {"name": "quote", "role": "statement", "rect": [1.4, 1.9, 10.53, 2.9]},
+        {"name": "title", "role": "lede", "rect": [1.4, 5.0, 10.53, 0.8]},
+        {"name": "footnote", "role": "small", "rect": [0.6, 6.85, 12.13, 0.35]}
+      ]
+    },
+    {
+      "name": "title-only",
+      "label": "Title and body",
+      "use": "An action title over free space, for a drawing or a layout of your own.",
+      "frame": "page",
+      "zones": [
+        {"name": "main", "role": "points", "rect": [0.6, 1.55, 12.13, 5.2]}
+      ]
+    },
+    {
+      "name": "exhibit",
+      "label": "Exhibit",
+      "use": "One chart, table or diagram across the page.",
+      "frame": "content",
+      "zones": [
+        {"name": "main", "role": "body", "rect": [0.6, 2.0, 12.13, 4.7]}
+      ]
+    },
+    {
+      "name": "exhibit-rail",
+      "label": "Exhibit with rail",
+      "use": "One exhibit, with what it means in a rail on the right.",
+      "frame": "content",
+      "zones": [
+        {"name": "main", "role": "body", "rect": [0.6, 2, 8.1, 4.7]},
+        {"name": "rail", "role": "body", "rect": [9, 2, 3.73, 4.7]}
+      ]
+    },
+    {
+      "name": "rail-exhibit",
+      "label": "Rail with exhibit",
+      "use": "The points first, in a rail on the left, then the exhibit that proves them.",
+      "frame": "content",
+      "zones": [
+        {"name": "rail", "role": "body", "rect": [0.6, 2, 3.73, 4.7]},
+        {"name": "main", "role": "body", "rect": [4.63, 2, 8.1, 4.7]}
+      ]
+    },
+    {
+      "name": "exhibit-band",
+      "label": "Exhibit with takeaway",
+      "use": "One exhibit, with its takeaway in a band at the foot.",
+      "frame": "content",
+      "zones": [
+        {"name": "main", "role": "body", "rect": [0.6, 2.0, 12.13, 3.75]},
+        {"name": "band", "role": "callout", "rect": [0.6, 5.95, 12.13, 0.75]}
+      ]
+    },
+    {
+      "name": "two-exhibits",
+      "label": "Two exhibits",
+      "use": "Two exhibits side by side that the reader compares.",
+      "frame": "content",
+      "zones": [
+        {"name": "left", "role": "body", "rect": [0.6, 2, 5.9, 4.7]},
+        {"name": "right", "role": "body", "rect": [6.83, 2, 5.9, 4.7]}
+      ]
+    },
+    {
+      "name": "stacked-exhibits",
+      "label": "Stacked exhibits",
+      "use": "Two wide exhibits, one over the other, on the same time axis.",
+      "frame": "content",
+      "zones": [
+        {"name": "top", "role": "body", "rect": [0.6, 2, 12.13, 2.25]},
+        {"name": "bottom", "role": "body", "rect": [0.6, 4.45, 12.13, 2.25]}
+      ]
+    },
+    {
+      "name": "four-exhibits",
+      "label": "Four exhibits",
+      "use": "Four small exhibits of the same kind.",
+      "frame": "content",
+      "zones": [
+        {"name": "top-left", "role": "body", "rect": [0.6, 2, 5.9, 2.25]},
+        {"name": "top-right", "role": "body", "rect": [6.83, 2, 5.9, 2.25]},
+        {"name": "bottom-left", "role": "body", "rect": [0.6, 4.45, 5.9, 2.25]},
+        {"name": "bottom-right", "role": "body", "rect": [6.83, 4.45, 5.9, 2.25]}
+      ]
+    },
+    {
+      "name": "two-columns",
+      "label": "Two columns",
+      "use": "Two sets of points under headings of their own.",
+      "frame": "content",
+      "zones": [
+        {"name": "left-head", "role": "heading", "rect": [0.6, 2.0, 5.9, 0.35]},
+        {"name": "left", "role": "body", "rect": [0.6, 2.45, 5.9, 4.25]},
+        {"name": "right-head", "role": "heading", "rect": [6.83, 2.0, 5.9, 0.35]},
+        {"name": "right", "role": "body", "rect": [6.83, 2.45, 5.9, 4.25]}
+      ]
+    },
+    {
+      "name": "three-columns",
+      "label": "Three columns",
+      "use": "Three parallel points, such as pillars, options or workstreams.",
+      "frame": "content",
+      "zones": [
+        {"name": "first-head", "role": "heading", "rect": [0.6, 2.0, 3.82, 0.35]},
+        {"name": "first", "role": "body", "rect": [0.6, 2.45, 3.82, 4.25]},
+        {"name": "second-head", "role": "heading", "rect": [4.75, 2.0, 3.82, 0.35]},
+        {"name": "second", "role": "body", "rect": [4.75, 2.45, 3.82, 4.25]},
+        {"name": "third-head", "role": "heading", "rect": [8.91, 2.0, 3.82, 0.35]},
+        {"name": "third", "role": "body", "rect": [8.91, 2.45, 3.82, 4.25]}
+      ]
+    },
+    {
+      "name": "four-columns",
+      "label": "Four columns",
+      "use": "Four parallel points, each a few lines.",
+      "frame": "content",
+      "zones": [
+        {"name": "first-head", "role": "heading", "rect": [0.6, 2.0, 2.79, 0.35]},
+        {"name": "first", "role": "body", "rect": [0.6, 2.45, 2.79, 4.25]},
+        {"name": "second-head", "role": "heading", "rect": [3.72, 2.0, 2.79, 0.35]},
+        {"name": "second", "role": "body", "rect": [3.72, 2.45, 2.79, 4.25]},
+        {"name": "third-head", "role": "heading", "rect": [6.83, 2.0, 2.79, 0.35]},
+        {"name": "third", "role": "body", "rect": [6.83, 2.45, 2.79, 4.25]},
+        {"name": "fourth-head", "role": "heading", "rect": [9.95, 2.0, 2.79, 0.35]},
+        {"name": "fourth", "role": "body", "rect": [9.95, 2.45, 2.79, 4.25]}
+      ]
+    },
+    {
+      "name": "comparison",
+      "label": "Comparison",
+      "use": "Before and after, or two options, with the verdict in a band.",
+      "frame": "content",
+      "zones": [
+        {"name": "left-head", "role": "heading", "rect": [0.6, 2.0, 5.9, 0.35]},
+        {"name": "left", "role": "body", "rect": [0.6, 2.45, 5.9, 3.3]},
+        {"name": "right-head", "role": "heading", "rect": [6.83, 2.0, 5.9, 0.35]},
+        {"name": "right", "role": "body", "rect": [6.83, 2.45, 5.9, 3.3]},
+        {"name": "band", "role": "callout", "rect": [0.6, 5.95, 12.13, 0.75]}
+      ]
+    },
+    {
+      "name": "two-by-two",
+      "label": "Two by two",
+      "use": "Items sorted on two scales, each named: what grows upward, and what grows to the right.",
+      "frame": "content",
+      "zones": [
+        {"name": "y-axis", "role": "axis", "rect": [0.6, 2, 12.13, 0.25]},
+        {"name": "top-left", "role": "body", "rect": [0.6, 2.3, 5.9, 2.0]},
+        {"name": "top-right", "role": "body", "rect": [6.83, 2.3, 5.9, 2.0]},
+        {"name": "bottom-left", "role": "body", "rect": [0.6, 4.4, 5.9, 2.0]},
+        {"name": "bottom-right", "role": "body", "rect": [6.83, 4.4, 5.9, 2.0]},
+        {"name": "x-axis", "role": "axis", "rect": [0.6, 6.45, 12.13, 0.25]}
+      ]
+    },
+    {
+      "name": "scorecard",
+      "label": "Scorecard",
+      "use": "Up to four headline numbers over the exhibit behind them.",
+      "frame": "content",
+      "zones": [
+        {"name": "first-number", "role": "number", "rect": [0.6, 2, 2.79, 0.75]},
+        {"name": "first-label", "role": "label", "rect": [0.6, 2.8, 2.79, 0.5]},
+        {"name": "second-number", "role": "number", "rect": [3.72, 2, 2.79, 0.75]},
+        {"name": "second-label", "role": "label", "rect": [3.72, 2.8, 2.79, 0.5]},
+        {"name": "third-number", "role": "number", "rect": [6.83, 2, 2.79, 0.75]},
+        {"name": "third-label", "role": "label", "rect": [6.83, 2.8, 2.79, 0.5]},
+        {"name": "fourth-number", "role": "number", "rect": [9.95, 2, 2.79, 0.75]},
+        {"name": "fourth-label", "role": "label", "rect": [9.95, 2.8, 2.79, 0.5]},
+        {"name": "main", "role": "body", "rect": [0.6, 3.55, 12.13, 3.15]}
+      ]
+    },
+    {
+      "name": "big-number",
+      "label": "Big number",
+      "use": "One number that carries the slide, and the points that explain it.",
+      "frame": "content",
+      "zones": [
+        {"name": "number", "role": "figure", "rect": [0.6, 2.6, 4.8, 1.3]},
+        {"name": "label", "role": "lede", "rect": [0.6, 4, 4.8, 1]},
+        {"name": "main", "role": "body", "rect": [5.9, 2, 6.83, 4.7]}
+      ]
+    },
+    {
+      "name": "table",
+      "label": "Table",
+      "use": "A full page table, taller than an exhibit.",
+      "frame": "page",
+      "zones": [
+        {"name": "main", "role": "body", "rect": [0.6, 1.55, 12.13, 5.2]}
+      ]
+    },
+    {
+      "name": "process",
+      "label": "Process",
+      "use": "Up to four steps across the page, with what happens in each under it.",
+      "frame": "content",
+      "zones": [
+        {"name": "first-step", "role": "heading", "rect": [0.6, 2, 2.79, 0.8]},
+        {"name": "first", "role": "body", "rect": [0.6, 2.95, 2.79, 3.75]},
+        {"name": "second-step", "role": "heading", "rect": [3.72, 2, 2.79, 0.8]},
+        {"name": "second", "role": "body", "rect": [3.72, 2.95, 2.79, 3.75]},
+        {"name": "third-step", "role": "heading", "rect": [6.83, 2, 2.79, 0.8]},
+        {"name": "third", "role": "body", "rect": [6.83, 2.95, 2.79, 3.75]},
+        {"name": "fourth-step", "role": "heading", "rect": [9.95, 2, 2.79, 0.8]},
+        {"name": "fourth", "role": "body", "rect": [9.95, 2.95, 2.79, 3.75]}
+      ]
+    },
+    {
+      "name": "roadmap",
+      "label": "Roadmap",
+      "use": "Workstreams over time, with the gates or decisions at the foot.",
+      "frame": "content",
+      "zones": [
+        {"name": "main", "role": "body", "rect": [0.6, 2.0, 12.13, 3.95]},
+        {"name": "gates", "role": "label", "rect": [0.6, 6.1, 12.13, 0.6]}
+      ]
+    },
+    {
+      "name": "picture-left",
+      "label": "Picture on the left",
+      "use": "A picture to the left edge, with the points beside it.",
+      "zones": [
+        {"name": "picture", "role": "body", "rect": [0, 0, 5.6, 7.5]},
+        {"name": "title", "role": "title", "rect": [6.1, 0.6, 6.63, 1.25]},
+        {"name": "main", "role": "body", "rect": [6.1, 2, 6.63, 4.7]},
+        {"name": "footnote", "role": "small", "rect": [6.1, 6.85, 6.63, 0.35]}
+      ]
+    },
+    {
+      "name": "picture-right",
+      "label": "Picture on the right",
+      "use": "The points, with a picture to the right edge.",
+      "zones": [
+        {"name": "title", "role": "title", "rect": [0.6, 0.6, 6.63, 1.25]},
+        {"name": "main", "role": "body", "rect": [0.6, 2, 6.63, 4.7]},
+        {"name": "footnote", "role": "small", "rect": [0.6, 6.85, 6.63, 0.35]},
+        {"name": "picture", "role": "body", "rect": [7.73, 0, 5.6, 7.5]}
+      ]
+    },
+    {
+      "name": "recommendation",
+      "label": "Recommendation",
+      "use": "What you ask for, why, and what happens next.",
+      "frame": "content",
+      "zones": [
+        {"name": "ask", "role": "callout", "rect": [0.6, 2, 12.13, 0.9]},
+        {"name": "main-head", "role": "heading", "rect": [0.6, 3.15, 7.97, 0.35]},
+        {"name": "main", "role": "body", "rect": [0.6, 3.6, 7.97, 3.1]},
+        {"name": "next-head", "role": "heading", "rect": [8.9, 3.15, 3.83, 0.35]},
+        {"name": "next", "role": "body", "rect": [8.9, 3.6, 3.83, 3.1]}
+      ]
+    },
+    {
+      "name": "closing",
+      "label": "Closing",
+      "use": "The last slide: the one line to remember, and who to reach.",
+      "frame": "opening",
+      "plain": true
+    },
+    {
+      "name": "blank",
+      "label": "Blank",
+      "use": "No zones but the page itself; everything is placed by hand.",
+      "plain": true,
+      "zones": [
+        {"name": "main", "role": "body", "rect": [0.6, 0.5, 12.13, 6.5]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "s-plan",
+  "layout": "title-body",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "The plan"
+    },
+    {
+      "id": "e-plan",
+      "zone": "main",
+      "type": "table",
+      "rows": [
+        [
+          "What",
+          "Who",
+          "When"
+        ],
+        [
+          "Do 1 | 2",
+          "Pat",
+          "2027-01-04"
+        ],
+        [
+          "Do 3",
+          "",
+          "2027-01-05"
+        ]
+      ],
+      "widths": [
+        3,
+        1,
+        1
+      ]
+    }
+  ]
+}

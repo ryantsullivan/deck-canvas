@@ -1,0 +1,42 @@
+{
+  "id": "s-ask",
+  "layout": "recommendation",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "We ask for **two decisions** today"
+    },
+    {
+      "id": "e-ask",
+      "zone": "ask",
+      "type": "text",
+      "text": "Extend the new intake to every team from April, and fund two coaches a team until October"
+    },
+    {
+      "id": "e-mh",
+      "zone": "main-head",
+      "type": "text",
+      "text": "Why now"
+    },
+    {
+      "id": "e-main",
+      "zone": "main",
+      "type": "text",
+      "text": "- The trial has run for eight weeks, and the gain has held for the last three\n- Claims rise by a third every autumn, so the teams need to be settled by September\n- Each quarter of delay leaves about 1,400 hours in the queue"
+    },
+    {
+      "id": "e-nh",
+      "zone": "next-head",
+      "type": "text",
+      "text": "What happens next"
+    },
+    {
+      "id": "e-next",
+      "zone": "next",
+      "type": "text",
+      "text": "- **5 April:** North and West start\n- **30 June:** first review\n- **30 September:** the old queue closes"
+    }
+  ]
+}

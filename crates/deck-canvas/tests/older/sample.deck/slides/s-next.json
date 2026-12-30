@@ -1,0 +1,7 @@
+{
+  "id": "s-next",
+  "layout": "divider",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "We ask the group to fund the Q2 pilot" }
+  ]
+}

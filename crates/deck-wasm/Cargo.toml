@@ -1,0 +1,16 @@
+[package]
+name = "deck-wasm"
+description = "The deck model and the SVG renderer as WebAssembly, for the canvas page."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+deck-export = { path = "../deck-export" }
+deck-model = { path = "../deck-model" }
+serde.workspace = true
+serde_json.workspace = true

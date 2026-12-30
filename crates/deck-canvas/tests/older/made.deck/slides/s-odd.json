@@ -1,0 +1,35 @@
+{
+  "id": "s-odd",
+  "layout": "title-body",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "What a later version could add"
+    },
+    {
+      "id": "e-points",
+      "zone": "main",
+      "type": "text",
+      "text": "- One\n  - Two\n- Three",
+      "style": {
+        "lineWidth": 1.5
+      }
+    },
+    {
+      "id": "e-sticker",
+      "box": {
+        "x": 9,
+        "y": 5,
+        "w": 1,
+        "h": 1
+      },
+      "type": "sticker",
+      "emoji": "x",
+      "note": {
+        "by": "Pat"
+      }
+    }
+  ]
+}

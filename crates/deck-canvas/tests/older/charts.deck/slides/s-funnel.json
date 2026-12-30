@@ -1,0 +1,52 @@
+{
+  "id": "s-funnel",
+  "layout": "two-exhibits",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "One claim in six needs an adjuster, and the result turns positive"
+    },
+    {
+      "id": "e-funnel",
+      "zone": "left",
+      "type": "chart",
+      "chart": "funnel",
+      "labels": true,
+      "source": "Larkspur Mutual time study, 2026 (illustrative)",
+      "exhibit": "Claims by stage, 2027",
+      "data": {
+        "rows": [
+          ["Stage", "Claims"],
+          ["Received", 12400],
+          ["Complete", 9300],
+          ["Assessed", 4100],
+          ["Adjuster", 2050],
+          ["Appealed", 130]
+        ]
+      }
+    },
+    {
+      "id": "e-result",
+      "zone": "right",
+      "type": "chart",
+      "chart": "waterfall",
+      "labels": true,
+      "source": "Larkspur Mutual time study, 2026 (illustrative)",
+      "units": "$m",
+      "highlight": ["Automation"],
+      "exhibit": "Result, 2026 to 2027",
+      "data": {
+        "rows": [
+          ["Step", "Result"],
+          ["2026", -3.5],
+          ["Volume", 2],
+          ["Automation", 4.5],
+          ["Hiring", -1.25],
+          ["2027", "total"]
+        ]
+      }
+    }
+  ]
+}

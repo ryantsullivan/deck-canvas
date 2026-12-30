@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "title": "A board and a design, made into slides",
+  "pack": {
+    "name": "neutral"
+  },
+  "slides": [
+    "s-cover",
+    "s-design",
+    "s-live",
+    "s-board",
+    "s-plan",
+    "s-odd"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "deck-canvas",
+  "displayName": "deck-canvas",
+  "version": "0.2.0",
+  "description": "Build slide decks with AI in a live canvas. Every deck stays a folder of small files in the repo, and every export is a native, editable PowerPoint file.",
+  "author": { "name": "ryantsullivan", "url": "https://github.com/ryantsullivan" },
+  "repository": "https://github.com/ryantsullivan/deck-canvas",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "keywords": ["slides", "presentations", "powerpoint", "decks", "charts", "co-editing"],
+  "network": { "hosts": [] }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "s-hours",
+  "layout": "exhibit-rail",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "Automating intake frees **1,900 hours** a quarter by Q4" },
+    {
+      "id": "e-chart",
+      "zone": "main",
+      "type": "chart",
+      "chart": "column",
+      "exhibit": "Hours freed per quarter, 2027",
+      "source": "Larkspur Mutual time study, 2026 (illustrative)",
+      "highlight": ["Q4"],
+      "labels": true,
+      "data": { "rows": [["Quarter", "Hours"], ["Q1", 300], ["Q2", 850], ["Q3", 1400], ["Q4", 1900]] }
+    },
+    { "id": "e-rail", "zone": "rail", "type": "text", "text": "**Most of the gain** comes once both queues share one checklist in Q3" }
+  ]
+}

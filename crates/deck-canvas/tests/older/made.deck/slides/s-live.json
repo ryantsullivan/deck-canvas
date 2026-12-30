@@ -1,0 +1,19 @@
+{
+  "id": "s-live",
+  "layout": "blank",
+  "elements": [
+    {
+      "id": "e-design",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 13.333,
+        "h": 7.5
+      },
+      "type": "embed",
+      "kind": "design",
+      "src": "../designs/claims.design",
+      "view": "a-2"
+    }
+  ]
+}

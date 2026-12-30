@@ -1,0 +1,18 @@
+{
+  "id": "s-long",
+  "layout": "title-only",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "Lists in cells and a table with no header keep their shape" },
+    {
+      "id": "e-plan",
+      "box": { "x": 0.6, "y": 1.7, "w": 7.5, "h": 3 },
+      "type": "table",
+      "header": false,
+      "widths": [1, 3],
+      "rows": [
+        ["**January**", "- Fund the pilot\n- Name a control owner"],
+        ["**March**", "- First 300 claims\n- Review with the steering group"]
+      ]
+    }
+  ]
+}

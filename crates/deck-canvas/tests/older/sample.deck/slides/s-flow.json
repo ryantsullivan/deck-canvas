@@ -1,0 +1,8 @@
+{
+  "id": "s-flow",
+  "layout": "exhibit",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "Assessment is the one step left with a person in it" },
+    { "id": "e-flow", "zone": "main", "type": "diagram", "module": "claim-flow" }
+  ]
+}

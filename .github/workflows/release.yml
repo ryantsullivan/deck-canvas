@@ -1,0 +1,105 @@
+name: Release
+
+# Builds and checks the plugin (package.yml). Nothing is published unless someone runs this by hand on main
+# with "publish" ticked: then the tree becomes the next commit of the `release` branch, which the
+# marketplace entry in .claude-plugin/marketplace.json points at. The same version then goes to the public
+# repository, without its source, once the PUBLIC_DEPLOY_KEY secret is there. Nothing at all is published
+# when the search of the public build finds something or cannot run.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to the release branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+jobs:
+  package:
+    name: Plugin
+    uses: ./.github/workflows/package.yml
+    secrets:
+      FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+
+  publish:
+    name: Publish to the release branch
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: deck-canvas-plugin
+          path: out
+      - name: Commit the tree
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git fetch --depth 1 origin release; then
+            git worktree add --detach out/release FETCH_HEAD
+          else
+            git worktree add --detach out/release
+            git -C out/release checkout --orphan release
+          fi
+          cd out/release
+          # Running an old run again must not take anyone back to an older version.
+          was=$(node -p 'require("./.claude-plugin/plugin.json").version' 2>/dev/null || echo 0.0.0)
+          git rm -rfq --ignore-unmatch .
+          unzip -q ../deck-canvas.zip
+          test -x scripts/deck-canvas-engine
+          test -f scripts/deck-canvas-engine.exe
+          version=$(node -p 'require("./.claude-plugin/plugin.json").version')
+          if [ "$was" = "$version" ] || [ "$(printf '%s\n' "$was" "$version" | sort -V | tail -1)" != "$version" ]; then
+            echo "::error::Version $version is not newer than the published $was. Start a new run instead."
+            exit 1
+          fi
+          git add --all --force
+          git commit -qm "Release $version from ${GITHUB_SHA::12}"
+          git push origin HEAD:refs/heads/release
+
+  public:
+    name: Publish to the public repository
+    # Without "publish" ticked, it goes through everything but the last step, which tries the key.
+    if: >
+      !cancelled() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+      needs.package.result == 'success' &&
+      (needs.publish.result == 'success' || !inputs.publish)
+    needs: [package, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: deck-canvas-public
+          path: out
+      - name: Push the built plugin
+        env:
+          # A deploy key that can write to the public repository and to nothing else.
+          KEY: ${{ secrets.PUBLIC_DEPLOY_KEY }}
+          DRY_RUN: ${{ !inputs.publish && '--dry-run' || '' }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo '::notice::Not sent to the public repository: the PUBLIC_DEPLOY_KEY secret is not set.'
+            exit 0
+          fi
+          install -m 600 /dev/null "$RUNNER_TEMP/key"
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
+          unset KEY
+          mkdir out/public
+          tar -xzf out/deck-canvas-public.tgz -C out/public
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$PWD/scripts/public/known_hosts"
+          node scripts/public-push.mjs git@github.com:ryantsullivan/deck-canvas-plugin.git out/public $DRY_RUN
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/key"

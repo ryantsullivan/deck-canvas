@@ -1,0 +1,61 @@
+{
+  "programme": "Claims automation at Larkspur Mutual (illustrative)",
+  "period": "Q1 2027",
+  "status": "amber",
+  "hours_freed": {
+    "Q1": 300,
+    "Q2_plan": 850,
+    "Q3_plan": 1400,
+    "Q4_plan": 1900
+  },
+  "spend": {
+    "budget": 850000,
+    "to_date": 212000,
+    "forecast": 905000
+  },
+  "people_trained": {
+    "done": 26,
+    "plan": 40
+  },
+  "error_rate_pct": {
+    "start": 4.1,
+    "now": 2.6,
+    "target": 2
+  },
+  "milestones": [
+    {
+      "name": "One checklist agreed",
+      "due": "15 January",
+      "done": "22 January"
+    },
+    {
+      "name": "Training finished",
+      "due": "31 January",
+      "done": null
+    },
+    {
+      "name": "Pilot ends",
+      "due": "30 April",
+      "done": null
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Training slips past March",
+      "owner": "Learning lead",
+      "level": "high"
+    },
+    {
+      "risk": "Property queue keeps its own checklist",
+      "owner": "Head of claims",
+      "level": "medium"
+    }
+  ],
+  "decisions_needed": [
+    {
+      "decision": "Release 55,000 more for a second trainer",
+      "by": "12 February",
+      "owner": "Committee chair"
+    }
+  ]
+}

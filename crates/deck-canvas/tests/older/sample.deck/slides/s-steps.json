@@ -1,0 +1,11 @@
+{
+  "id": "s-steps",
+  "layout": "blank",
+  "elements": [
+    { "id": "e-title", "box": { "x": 0.6, "y": 0.5, "w": 12.13, "h": 0.85 }, "type": "text", "text": "Three steps take a claim from intake to payment", "style": { "size": "title" } },
+    { "id": "e-a", "box": { "x": 0.6, "y": 2.6, "w": 3.6, "h": 1.4 }, "type": "shape", "shape": "homePlate", "text": "**Intake**\nOne form, read by the assistant", "style": { "color": "background" } },
+    { "id": "e-b", "box": { "x": 4.4, "y": 2.6, "w": 3.6, "h": 1.4 }, "type": "shape", "shape": "chevron", "text": "**Assessment**\nAdjuster reviews the draft", "style": { "fill": "series-2" } },
+    { "id": "e-c", "box": { "x": 8.2, "y": 2.6, "w": 3.6, "h": 1.4 }, "type": "shape", "shape": "chevron", "text": "**Payment**\nSame day for simple claims", "style": { "fill": "none", "line": "structure" } },
+    { "id": "e-gap", "box": { "x": 0.6, "y": 4.6, "w": 11.2, "h": 1.2 }, "type": "placeholder", "text": "Cycle time after the pilot: waiting on the Q2 data" }
+  ]
+}

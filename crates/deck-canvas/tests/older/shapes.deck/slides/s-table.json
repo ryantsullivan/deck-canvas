@@ -1,0 +1,20 @@
+{
+  "id": "s-table",
+  "layout": "exhibit",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "Three steps hold most of the hours the pilot can free" },
+    {
+      "id": "e-table",
+      "zone": "main",
+      "type": "table",
+      "rows": [
+        ["Step", "What changes", "Hours a month", "Share freed"],
+        ["Intake", "The assistant reads the form and asks for what is missing", "4,150", "38%"],
+        ["**Assessment**", "Adjusters start from a draft with the policy terms beside it, and record why they changed it", "7,900", "[[52%]]"],
+        ["Payment", "Simple claims are paid the same day", "1,480", "21%"],
+        ["Appeals", "No change in the pilot", "620", "-"]
+      ]
+    },
+    { "id": "e-note", "zone": "footnote", "type": "text", "text": "Source: Larkspur Mutual time study, 2026" }
+  ]
+}

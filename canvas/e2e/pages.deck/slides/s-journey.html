@@ -1,0 +1,222 @@
+<section>
+  <style>
+    .map {
+      position: relative;
+      margin-top: 18px;
+    }
+    .row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 168px repeat(5, 1fr);
+      column-gap: 16px;
+      align-items: start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .under {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46px;
+      bottom: 0;
+      padding: 0;
+      border-bottom: none;
+      align-items: stretch;
+    }
+    .low-part {
+      grid-column: 4;
+      margin: 0 -8px;
+      background: var(--bad-pale);
+    }
+    .stages {
+      column-gap: 3px;
+      padding: 0;
+      border-bottom: none;
+    }
+    .stage {
+      height: 46px;
+      padding-left: 26px;
+      display: flex;
+      align-items: center;
+      background: var(--structure);
+      color: var(--on-structure);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .head {
+      height: 19px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pic {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      color: var(--accent);
+    }
+    .way {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .way .pic {
+      color: var(--text);
+    }
+    .feel {
+      height: 166px;
+      padding: 0;
+      align-items: stretch;
+    }
+    .feel .head {
+      margin-top: 12px;
+    }
+    .even {
+      position: absolute;
+      left: 184px;
+      right: 0;
+      top: 82px;
+      border-top: 1px dashed var(--muted);
+    }
+    .feel .cell {
+      position: relative;
+    }
+    .point {
+      position: absolute;
+      left: 50%;
+      margin-left: -8px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .point.good {
+      background: var(--good);
+    }
+    .point.bad {
+      background: var(--bad);
+    }
+    .say {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+    .item {
+      display: flex;
+      gap: 9px;
+      padding-right: 8px;
+    }
+    .item p {
+      flex: 1;
+    }
+    .feel connector {
+      stroke-width: 2.5px;
+    }
+  </style>
+  <div class="eyebrow">Customer journey · home insurance claim</div>
+  <h1>
+    Customers trust us at the start and at the end, and thirteen silent days in the middle cost us
+    that trust
+  </h1>
+  <p class="lead quiet">
+    Dana, 41, has a burst pipe on a Sunday evening and has never made a claim
+  </p>
+  <div class="map">
+    <div class="row under"><div class="low-part"></div></div>
+    <div class="row stages">
+      <div></div>
+      <div class="stage" data-shape="arrow">Report</div>
+      <div class="stage" data-shape="chevron">Send proof</div>
+      <div class="stage" data-shape="chevron">Wait</div>
+      <div class="stage" data-shape="chevron">Get a decision</div>
+      <div class="stage" data-shape="chevron">Get paid</div>
+    </div>
+    <div class="row">
+      <div class="head">
+        <span class="pic" data-icon="flag"></span><span class="label">Goal</span>
+      </div>
+      <p>Get the water stopped</p>
+      <p>Know which photos count</p>
+      <p>Know someone is on it</p>
+      <p>Understand the amount</p>
+      <p>Pay the plumber on time</p>
+    </div>
+    <div class="row">
+      <div class="head">
+        <span class="pic" data-icon="message-square"></span><span class="label">Channel</span>
+      </div>
+      <div class="way"><span class="pic" data-icon="phone"></span>Phone</div>
+      <div class="way"><span class="pic" data-icon="mail"></span>Email</div>
+      <div class="way quiet"><span class="pic" data-icon="x"></span>None</div>
+      <div class="way"><span class="pic" data-icon="file-text"></span>Letter</div>
+      <div class="way"><span class="pic" data-icon="landmark"></span>Bank transfer</div>
+    </div>
+    <div class="row feel">
+      <div class="head">
+        <span class="pic" data-icon="thumbs-up"></span><span class="label">Experience</span>
+      </div>
+      <div class="even"></div>
+      <div class="cell">
+        <div class="say" style="top: 14px">“They picked up at once”</div>
+        <div class="point good" id="p1" style="top: 40px"></div>
+      </div>
+      <div class="cell"><div class="point" id="p2" style="top: 74px"></div></div>
+      <div class="cell">
+        <div class="point bad" id="p3" style="top: 114px"></div>
+        <div class="say late" style="top: 137px">“Has anyone seen it?”</div>
+      </div>
+      <div class="cell"><div class="point" id="p4" style="top: 74px"></div></div>
+      <div class="cell">
+        <div class="say" style="top: 10px">“The money was there”</div>
+        <div class="point good" id="p5" style="top: 36px"></div>
+      </div>
+      <connector from="p1" to="p2" shape="straight" arrow="none"></connector>
+      <connector from="p2" to="p3" shape="straight" arrow="none"></connector>
+      <connector from="p3" to="p4" shape="straight" arrow="none"></connector>
+      <connector from="p4" to="p5" shape="straight" arrow="none"></connector>
+    </div>
+    <div class="row">
+      <div class="head">
+        <span class="pic" data-icon="triangle-alert"></span><span class="label">Pain point</span>
+      </div>
+      <div></div>
+      <div class="item">
+        <span class="number">1</span>
+        <p><b>38% come back</b> because a photo is missing</p>
+      </div>
+      <div class="item">
+        <span class="number">2</span>
+        <p><b>13 days</b> pass without a message</p>
+      </div>
+      <div class="item">
+        <span class="number">3</span>
+        <p>The letter names <b>clauses, not reasons</b></p>
+      </div>
+      <div></div>
+    </div>
+    <div class="row last">
+      <div class="head">
+        <span class="pic" data-icon="lightbulb"></span><span class="label">What we do</span>
+      </div>
+      <div></div>
+      <div class="item">
+        <span class="number answer">1</span>
+        <p><b>Check photos</b> as they are uploaded</p>
+      </div>
+      <div class="item">
+        <span class="number answer">2</span>
+        <p><b>Send a message</b> at every step</p>
+      </div>
+      <div class="item">
+        <span class="number answer">3</span>
+        <p><b>Give three reasons</b> on the first page</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="foot">
+    Source: Larkspur Mutual interviews with 24 customers, and 1,180 claims closed between July and
+    December 2025.
+  </div>
+</section>

@@ -1,0 +1,8 @@
+{
+  "id": "s-cover",
+  "layout": "cover",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "Faster claims at Larkspur Mutual" },
+    { "id": "e-sub", "zone": "lede", "type": "text", "text": "Steering group readout, March 2027" }
+  ]
+}

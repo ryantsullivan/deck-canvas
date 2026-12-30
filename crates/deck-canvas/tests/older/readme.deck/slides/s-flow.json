@@ -1,0 +1,18 @@
+{
+  "id": "s-flow",
+  "layout": "exhibit",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "People keep **the decision**, and the routine steps run by themselves"
+    },
+    {
+      "id": "e-flow",
+      "zone": "main",
+      "type": "diagram",
+      "module": "claim-path"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+[
+  [
+    "=Read",
+    {
+      "file_path": "facts.json"
+    }
+  ],
+  [
+    "new_deck",
+    {
+      "path": "decks/steering.deck",
+      "title": "Claims automation: steering pack, Q1 2027"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">The programme works, but training needs 55,000 more by 12 February</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li>26 of 40 people are trained</li><li>The forecast is 905,000 against a budget of 850,000</li></ul>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "exhibit",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Hours freed reach 1,900 a quarter by Q4 if the plan holds</h1>\n<chart id=\"e-h\" data-zone=\"main\" type=\"column\" exhibit=\"Hours freed per quarter, 2027\" source=\"Programme data (illustrative)\" labels>\nQuarter,Hours\nQ1,300\nQ2 plan,850\nQ3 plan,1400\nQ4 plan,1900\n</chart>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "exhibit",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Errors fell from 4.1% to 2.6%, still above the 2.0% target</h1>\n<chart id=\"e-e\" data-zone=\"main\" type=\"bar\" exhibit=\"Error rate, %\" source=\"Programme data (illustrative)\" labels>\nPoint,Rate\nStart,4.1\nNow,2.6\nTarget,2\n</chart>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "exhibit",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Spending is forecast 55,000 over budget</h1>\n<chart id=\"e-s\" data-zone=\"main\" type=\"bar\" exhibit=\"Spending\" source=\"Programme data (illustrative)\" labels>\nItem,Amount\nBudget,850000\nTo date,212000\nForecast,905000\n</chart>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Training is 14 people short of plan</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li>26 of 40 trained by the end of January</li></ul>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">One milestone is done, a week late, and two are open</h1>\n<table id=\"e-t\" data-zone=\"main\"><tr><th>Milestone</th><th>Due</th><th>Done</th></tr><tr><td>One checklist agreed</td><td>15 January</td><td>22 January</td></tr><tr><td>Training finished</td><td>31 January</td><td>Open</td></tr><tr><td>Pilot ends</td><td>30 April</td><td>Open</td></tr></table>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">The largest risk is training slipping past March</h1>\n<table id=\"e-t\" data-zone=\"main\"><tr><th>Risk</th><th>Owner</th><th>Level</th></tr><tr><td>Training slips past March</td><td>Learning lead</td><td>High</td></tr><tr><td>Property queue keeps its own checklist</td><td>Head of claims</td><td>Medium</td></tr></table>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">We ask the committee to release 55,000 by 12 February</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li><b>Owner:</b> committee chair</li></ul>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/steering.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Next, the pilot runs to 30 April</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li>Training finishes first</li></ul>"
+    }
+  ],
+  [
+    "check",
+    {
+      "path": "decks/steering.deck"
+    }
+  ]
+]

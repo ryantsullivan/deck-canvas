@@ -1,0 +1,8 @@
+{
+  "slides": 4,
+  "charts": ["COLUMN_STACKED", "BAR_STACKED_100", "COLUMN_STACKED", "XY_SCATTER", "BUBBLE", "COLUMN_CLUSTERED", "BAR_CLUSTERED"],
+  "text": {
+    "1": ["Hours per month, 2026 to 2027"],
+    "4": ["+52%", "+24%", "Plan"]
+  }
+}

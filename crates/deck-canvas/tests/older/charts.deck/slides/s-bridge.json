@@ -1,0 +1,33 @@
+{
+  "id": "s-bridge",
+  "layout": "exhibit",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "Intake and checks take a third out of the hours per month"
+    },
+    {
+      "id": "e-bridge",
+      "zone": "main",
+      "type": "chart",
+      "chart": "waterfall",
+      "labels": true,
+      "source": "Larkspur Mutual time study, 2026 (illustrative)",
+      "units": "hours",
+      "exhibit": "Hours per month, 2026 to 2027",
+      "data": {
+        "rows": [
+          ["Step", "Hours"],
+          ["2026", 1900],
+          ["Intake form", -420],
+          ["Document checks", -310],
+          ["New products", 140],
+          ["Rework", -40],
+          ["2027", "total"]
+        ]
+      }
+    }
+  ]
+}

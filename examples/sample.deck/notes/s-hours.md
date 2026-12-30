@@ -1,0 +1,2 @@
+- Q4 is the first full quarter with one checklist.
+- The hours are freed capacity, not savings.

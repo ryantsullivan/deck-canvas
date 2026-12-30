@@ -1,0 +1,83 @@
+{
+  "id": "s-design",
+  "layout": "blank",
+  "elements": [
+    {
+      "id": "e-1",
+      "name": "Page, background",
+      "type": "shape",
+      "shape": "rect",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 13.333,
+        "h": 7.5
+      },
+      "style": {
+        "fill": "#f7f3ea"
+      }
+    },
+    {
+      "id": "e-2",
+      "name": "Card",
+      "box": {
+        "x": 0.417,
+        "y": 1.25,
+        "w": 3.125,
+        "h": 1.042
+      },
+      "type": "shape",
+      "shape": "roundRect",
+      "style": {
+        "fill": "#ffffff",
+        "line": "#1b2a41"
+      }
+    },
+    {
+      "id": "e-3",
+      "name": "Card, line",
+      "box": {
+        "x": 0.417,
+        "y": 2.28,
+        "w": 3.125,
+        "h": 0.012
+      },
+      "type": "shape",
+      "shape": "rect",
+      "style": {
+        "fill": "#1b2a41"
+      }
+    },
+    {
+      "id": "e-4",
+      "name": "Heading \"one\"",
+      "box": {
+        "x": 0.6,
+        "y": 1.4,
+        "w": 2.8,
+        "h": 0.35
+      },
+      "type": "text",
+      "text": "Claims paid & closed,\nsame *day* and **night**",
+      "style": {
+        "color": "#1b2a41",
+        "size": 13.5,
+        "align": "left",
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e-5",
+      "name": "Curve",
+      "box": {
+        "x": 5,
+        "y": 2,
+        "w": 4.004,
+        "h": 2.25
+      },
+      "type": "image",
+      "src": "assets/curve.png",
+      "alt": "Curve in Page"
+    }
+  ]
+}

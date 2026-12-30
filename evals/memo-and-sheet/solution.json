@@ -1,0 +1,45 @@
+[
+  [
+    "read_input",
+    {
+      "file": "memo.docx"
+    }
+  ],
+  [
+    "read_input",
+    {
+      "file": "hours.xlsx"
+    }
+  ],
+  [
+    "new_deck",
+    {
+      "path": "decks/intake.deck",
+      "title": "Where intake hours go"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/intake.deck",
+      "layout": "exhibit",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Intake took 16,900 hours in 2026, and the third quarter was the peak</h1>\n<chart id=\"e-hours\" data-zone=\"main\" type=\"column\" exhibit=\"Intake hours per quarter, 2026\" source=\"hours.xlsx (illustrative)\" labels>\nQuarter,Hours\nQ1,3920\nQ2,4180\nQ3,4650\nQ4,4150\n</chart>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/intake.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Re-keying is the largest single task</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li>Staff key the same facts into three systems</li></ul>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/intake.deck",
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">We suggest one shared form from April</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li><b>Decision:</b> agree the form by 20 March</li></ul>"
+    }
+  ]
+]

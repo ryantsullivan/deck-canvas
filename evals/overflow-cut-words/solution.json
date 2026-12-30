@@ -1,0 +1,25 @@
+[
+  [
+    "edit_slide",
+    {
+      "path": "decks/claims.deck",
+      "slide": "s-plan",
+      "mode": "direct",
+      "set": [
+        {
+          "id": "e-rail",
+          "zone": "rail",
+          "type": "text",
+          "text": "- One queue first keeps the risk small\n- The property queue follows in May if errors stay under 2%\n- The head of claims decides at the end of April"
+        }
+      ]
+    }
+  ],
+  [
+    "check",
+    {
+      "path": "decks/claims.deck",
+      "slide": 5
+    }
+  ]
+]

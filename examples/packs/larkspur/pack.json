@@ -1,0 +1,13 @@
+{
+  "deckPack": 1,
+  "name": "larkspur",
+  "label": "Larkspur Mutual",
+  "version": "1.0.0",
+  "sizes": { "title": 26 },
+  "roles": {
+    "cover-title": { "color": "accent" },
+    "title": { "color": "structure" },
+    "tracker": { "color": "series-2" }
+  },
+  "density": { "words": 180, "bold": [0, 0.2] }
+}

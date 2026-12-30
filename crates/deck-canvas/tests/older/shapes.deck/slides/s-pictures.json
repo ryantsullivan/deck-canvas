@@ -1,0 +1,11 @@
+{
+  "id": "s-pictures",
+  "layout": "title-only",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "The pilot starts in the hill offices, where most storm claims come from" },
+    { "id": "e-photo", "box": { "x": 0.6, "y": 1.7, "w": 7.2, "h": 4.2 }, "type": "image", "src": "assets/hills.jpg", "alt": "Hills under a low sun", "fit": "cover" },
+    { "id": "e-panel", "box": { "x": 8.3, "y": 1.7, "w": 4.4, "h": 4.2 }, "type": "image", "src": "assets/panel.png", "alt": "Four rising white bars on a blue panel" },
+    { "id": "e-again", "box": { "x": 0.6, "y": 6.1, "w": 1.2, "h": 0.6 }, "type": "image", "src": "assets/hills.jpg", "alt": "The same hills, small" },
+    { "id": "e-line", "type": "connector", "from": { "element": "e-photo" }, "to": { "element": "e-panel" } }
+  ]
+}

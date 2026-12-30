@@ -1,0 +1,101 @@
+{
+  "id": "s-board",
+  "layout": "title-only",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "How it goes"
+    },
+    {
+      "id": "a1",
+      "type": "connector",
+      "from": {
+        "element": "ask"
+      },
+      "to": {
+        "element": "check"
+      },
+      "arrow": "end",
+      "style": {
+        "color": "structure",
+        "dash": "dash"
+      }
+    },
+    {
+      "id": "ask",
+      "name": "Ask now",
+      "box": {
+        "x": 0.6,
+        "y": 2,
+        "w": 2.4,
+        "h": 1.2
+      },
+      "type": "shape",
+      "shape": "rect",
+      "text": "Ask **now**\n\n- by post\n- by email",
+      "style": {
+        "fill": "surface",
+        "line": "structure",
+        "color": "text",
+        "size": 12,
+        "align": "center",
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "check",
+      "name": "Right?",
+      "box": {
+        "x": 5.5,
+        "y": 1.8,
+        "w": 2.6,
+        "h": 1.7
+      },
+      "type": "shape",
+      "shape": "diamond",
+      "text": "Größe ✓",
+      "style": {
+        "fill": "#fff3b0",
+        "line": "#c9a400",
+        "color": "text",
+        "size": 14,
+        "align": "center",
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "a1-label",
+      "name": "at once",
+      "box": {
+        "x": 3.8,
+        "y": 2.4,
+        "w": 0.8,
+        "h": 0.3
+      },
+      "type": "shape",
+      "shape": "rect",
+      "text": "at once",
+      "style": {
+        "fill": "background",
+        "color": "text",
+        "size": 10,
+        "align": "center",
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e-picture-1",
+      "box": {
+        "x": 9,
+        "y": 1.8,
+        "w": 3,
+        "h": 2
+      },
+      "type": "image",
+      "src": "assets/form.png",
+      "alt": ""
+    }
+  ]
+}

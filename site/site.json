@@ -1,0 +1,125 @@
+{
+  "title": "Slides you build with the AI",
+  "thing": "deck",
+  "repo": "ryantsullivan/deck-canvas",
+  "search": "Documentation of deck-canvas, a plugin for Claude Code to build slide decks together with the AI in a live canvas and export editable PowerPoint. How to install it, a guide with pictures, commands, keys, where files are kept and help.",
+  "hero": "canvas",
+  "highlights": [
+    {
+      "title": "Get the story right first",
+      "text": "Read the titles on their own, and change the argument before any slide is built.",
+      "picture": "storyline",
+      "feature": "Start with the story"
+    },
+    {
+      "title": "Charts that hold real data",
+      "text": "Double-click a chart to edit its numbers. In PowerPoint it is still a chart.",
+      "picture": "chart-data",
+      "feature": "Charts and tables with real data"
+    },
+    {
+      "title": "The AI suggests, you decide",
+      "text": "See the slide before and after, with the reason, and accept or reject the change.",
+      "picture": "suggestion",
+      "feature": "Work with the AI on the same slides"
+    }
+  ],
+  "guide": [
+    {
+      "title": "Side by side",
+      "features": {
+        "Work with the AI on the same slides": {
+          "text": "Type, drag and resize while the AI works. Once a slide has content, its changes arrive as suggestions.",
+          "ask": "Say in this title what the hours are for.",
+          "picture": "suggestion"
+        },
+        "Ask AI about anything": {
+          "text": "Select something and choose **Ask AI**, or write @ai in a comment. The answer comes back in the thread.",
+          "ask": "Can you show who handles the claims that come back?",
+          "picture": "ask-claude"
+        }
+      }
+    },
+    {
+      "title": "Build",
+      "features": {
+        "Start with the story": {
+          "text": "The storyline shows the main thought and the title of every slide, in order.",
+          "ask": "Show me the storyline first.",
+          "picture": "storyline"
+        },
+        "Charts and tables with real data": {
+          "text": "Pick from 15 kinds of chart, and paste numbers from a spreadsheet.",
+          "ask": "Chart the hours freed per quarter from trial.xlsx.",
+          "picture": "chart-data"
+        },
+        "Diagrams you can edit": {
+          "text": "Flows, swimlanes, roadmaps and org charts are plain shapes, here and in PowerPoint.",
+          "ask": "Draw the claims process as a swimlane."
+        },
+        "Dense pages": {
+          "text": "For a page that people read, the AI arranges the tables and cards. You can still move any part.",
+          "ask": "Make a one-page status of the program.",
+          "picture": "dense-page"
+        }
+      }
+    },
+    {
+      "title": "Present and share",
+      "features": {
+        "Present": {
+          "text": "Go full screen, or open a second window with your notes, the next slide and a timer.",
+          "picture": "presenter"
+        },
+        "Export": {
+          "text": "Get PowerPoint that can still be edited, a PDF, a web page or a talk track.",
+          "ask": "Export this as PowerPoint.",
+          "picture": "export"
+        },
+        "Your own brand": {
+          "text": "A brand pack holds the colors, fonts and layouts. Make one from a template or a past deck.",
+          "ask": "Make a brand pack from our template."
+        },
+        "Light and dark": {
+          "text": "The canvas follows your system or the theme you choose. The slides keep their own colors.",
+          "picture": "dark"
+        }
+      }
+    }
+  ],
+  "pictures": {
+    "canvas": {
+      "phone": [16, 23, 63, 55]
+    },
+    "suggestion": {
+      "crop": [24, 6, 76, 82],
+      "phone": [79, 23, 21, 25]
+    },
+    "storyline": {
+      "crop": [17, 6, 64, 52],
+      "phone": [17, 7, 46, 52]
+    },
+    "chart-data": {
+      "crop": [14, 10, 86, 90],
+      "phone": [15, 72, 30, 27]
+    },
+    "ask-claude": {
+      "crop": [17, 20, 83, 60],
+      "phone": [79, 24, 21, 31]
+    },
+    "dense-page": {
+      "crop": [17, 23, 62, 56],
+      "phone": [18, 25, 40, 36]
+    },
+    "presenter": {
+      "phone": [0, 0, 60, 62]
+    },
+    "export": {
+      "crop": [40, 2, 60, 60],
+      "phone": [65, 3, 31, 28]
+    },
+    "dark": {
+      "phone": [0, 0, 64, 62]
+    }
+  }
+}

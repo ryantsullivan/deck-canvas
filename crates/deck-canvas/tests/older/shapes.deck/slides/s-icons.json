@@ -1,0 +1,18 @@
+{
+  "id": "s-icons",
+  "layout": "title-only",
+  "elements": [
+    { "id": "e-title", "zone": "title", "type": "text", "text": "A claim passes four checks before it is paid" },
+    { "id": "e-i1", "box": { "x": 1.4, "y": 2.4, "w": 1.2, "h": 1.2 }, "type": "icon", "icon": "file-text" },
+    { "id": "e-i2", "box": { "x": 4.4, "y": 2.4, "w": 1.2, "h": 1.2 }, "type": "icon", "icon": "shield-check" },
+    { "id": "e-i3", "box": { "x": 7.4, "y": 2.4, "w": 1.2, "h": 1.2 }, "type": "icon", "icon": "users", "style": { "color": "muted" } },
+    { "id": "e-i4", "box": { "x": 10.4, "y": 2.4, "w": 1.2, "h": 1.2 }, "type": "icon", "icon": "hand-coins", "style": { "color": "series-5" } },
+    { "id": "e-t1", "box": { "x": 0.75, "y": 3.9, "w": 2.5, "h": 0.8 }, "type": "text", "text": "**Complete form**", "style": { "align": "center" } },
+    { "id": "e-t2", "box": { "x": 3.75, "y": 3.9, "w": 2.5, "h": 0.8 }, "type": "text", "text": "**Policy in force**", "style": { "align": "center" } },
+    { "id": "e-t3", "box": { "x": 6.75, "y": 3.9, "w": 2.5, "h": 0.8 }, "type": "text", "text": "**Adjuster review**", "style": { "align": "center" } },
+    { "id": "e-t4", "box": { "x": 9.75, "y": 3.9, "w": 2.5, "h": 0.8 }, "type": "text", "text": "**Payment limit**", "style": { "align": "center" } },
+    { "id": "e-c1", "type": "connector", "from": { "element": "e-i1" }, "to": { "element": "e-i2" }, "style": { "line": "muted" } },
+    { "id": "e-c2", "type": "connector", "from": { "element": "e-i2" }, "to": { "element": "e-i3" }, "style": { "line": "muted" } },
+    { "id": "e-c3", "type": "connector", "from": { "element": "e-i3" }, "to": { "element": "e-i4" }, "style": { "line": "muted" } }
+  ]
+}

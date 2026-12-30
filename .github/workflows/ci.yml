@@ -1,0 +1,274 @@
+name: CI
+
+# GitHub's minutes cost money, so only the names check runs on every push to a pull request. The slow checks
+# wait for the "ready to merge" label: give it once the work is done and main is in the branch. A check whose
+# files already passed is not repeated, here or on main (scripts/ci-plan.mjs). "Ready to merge" fails until
+# everything the newest version needs has passed.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  # To find the checks that already passed.
+  actions: read
+
+# Any other label starts a run that does nothing, and it must not stop the one at work.
+concurrency:
+  group: >-
+    ci-${{ github.ref }}${{ github.event.action == 'labeled' &&
+    github.event.label.name != 'ready to merge' && '-other-label' || '' }}
+  cancel-in-progress: true
+
+jobs:
+  names:
+    name: Only made-up names
+    if: github.event.action != 'labeled' || github.event.label.name == 'ready to merge'
+    # GitHub's smallest machine, at a third of the price.
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.plan.outputs.ready }}
+      rust: ${{ steps.plan.outputs.rust }}
+      rust-mark: ${{ steps.plan.outputs.rust-mark }}
+      canvas: ${{ steps.plan.outputs.canvas }}
+      canvas-mark: ${{ steps.plan.outputs.canvas-mark }}
+      engine: ${{ steps.plan.outputs.engine }}
+      engine-mark: ${{ steps.plan.outputs.engine-mark }}
+      fidelity: ${{ steps.plan.outputs.fidelity }}
+      fidelity-mark: ${{ steps.plan.outputs.fidelity-mark }}
+      package: ${{ steps.plan.outputs.package }}
+      package-mark: ${{ steps.plan.outputs.package-mark }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tracked files
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+        run: node scripts/check-names.mjs
+      - name: Commit messages, branch name and pull request text
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          {
+            if git cat-file -e "$BASE^{commit}" 2>/dev/null; then git log --format=%B "$BASE..HEAD"; fi
+            printf '%s\n%s\n%s\n' "$BRANCH" "$TITLE" "$BODY"
+          } | node scripts/check-names.mjs --stdin
+      - name: The plan leaves out only what may be left out
+        run: node --test scripts/ci-plan.test.mjs
+      - name: Which slow checks this version needs
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LOCK: ${{ hashFiles('Cargo.lock') }}
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci-plan.mjs plan
+
+  rust:
+    name: Rust format, lint and tests
+    needs: names
+    if: needs.names.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: rust-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - name: The deck model as WebAssembly, for the canvas page
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --locked -p deck-wasm --target wasm32-unknown-unknown --release
+          ls -l target/wasm32-unknown-unknown/release/deck_wasm.wasm
+      - uses: ./.github/actions/passed
+        with:
+          mark: ${{ needs.names.outputs.rust-mark }}
+
+  canvas:
+    name: Canvas page types, build and end-to-end tests
+    needs: names
+    if: needs.names.outputs.canvas == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: canvas-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: The third-party notices match what is built in
+        run: node scripts/notices.mjs --check
+      - name: Build the deck model as WebAssembly and the page
+        run: pnpm canvas
+      - name: Build the engine the tests start
+        run: cargo build --locked -p deck-canvas
+      - name: The page works on another canvas's port
+        run: DECK_CANVAS_WEB=canvas/dist target/debug/deck-canvas-engine --self-check
+      - run: pnpm --filter @deck-canvas/canvas exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - name: The README's pictures can still be taken
+        run: README_PICTURES=/tmp/readme pnpm readme:pictures
+      - name: The plugin tree holds the page
+        run: node scripts/assemble-plugin.mjs --out out/plugin --web canvas/dist && test -f out/plugin/web/index.html && ls out/plugin/web/assets/*.wasm
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: canvas-report
+          path: canvas/playwright-report
+      - uses: ./.github/actions/passed
+        with:
+          mark: ${{ needs.names.outputs.canvas-mark }}
+
+  engine:
+    name: Static engine binary, offline start and plugin tree
+    needs: names
+    if: needs.names.outputs.engine == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-unknown-linux-musl x86_64-pc-windows-gnu
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: musl-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - name: Build the static binary
+        run: |
+          cargo build --locked --release --target x86_64-unknown-linux-musl -p deck-canvas
+          file target/x86_64-unknown-linux-musl/release/deck-canvas-engine | tee /dev/stderr | grep -q 'static'
+      - name: Compiles for Windows, which package.yml builds and tries
+        run: cargo check --locked --target x86_64-pc-windows-gnu -p deck-canvas
+      - name: Starts with no network
+        # A network namespace with only loopback: anything the engine fetched would fail here.
+        run: sudo unshare --net -- sh -c 'ip link set lo up && target/x86_64-unknown-linux-musl/release/deck-canvas-engine --self-check'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble the plugin tree
+        run: node scripts/assemble-plugin.mjs --out out/plugin --engine target/x86_64-unknown-linux-musl/release/deck-canvas-engine
+      - name: claude plugin validate --strict
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.353
+          claude plugin validate --strict out/plugin
+      - name: Evals, without a model
+        # Every case loads, its graders start red, and its solution turns them green on this engine.
+        run: |
+          node scripts/evals-check.mjs --engine target/x86_64-unknown-linux-musl/release/deck-canvas-engine
+          claude plugin eval out/plugin --trust-plugin --no-publish --max-cost-usd 0 2>&1 | tee out/evals.log || true
+          grep -q 'Plugin under test' out/evals.log
+          ! grep -q "Couldn't load" out/evals.log
+      - uses: ./.github/actions/passed
+        with:
+          mark: ${{ needs.names.outputs.engine-mark }}
+
+  fidelity:
+    name: PowerPoint file opens in LibreOffice, python-pptx and xmllint
+    needs: names
+    if: needs.names.outputs.fidelity == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: rust-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Readers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-impress libreoffice-calc libxml2-utils poppler-utils fonts-inter
+          pip install --quiet python-pptx==1.0.2 openpyxl==3.1.5
+      - name: Write the example decks
+        run: |
+          for deck in sample shapes charts; do
+            cargo run --locked -p deck-export --example write_pptx -- "examples/$deck.deck" "out/fidelity/$deck.pptx"
+          done
+      - name: Check them against the OOXML schemas
+        run: dotnet run --project scripts/ooxml -- out/fidelity/*.pptx
+      - name: Check them
+        run: |
+          for deck in sample shapes charts; do
+            python3 scripts/fidelity.py "out/fidelity/$deck.pptx" "examples/$deck.expect.json" "out/fidelity/work/$deck"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fidelity-pages
+          path: |
+            out/fidelity/*.pptx
+            out/fidelity/work/*/*.pdf
+            out/fidelity/work/*/*.png
+          if-no-files-found: ignore
+      - uses: ./.github/actions/passed
+        with:
+          mark: ${{ needs.names.outputs.fidelity-mark }}
+
+  package:
+    name: Plugin
+    needs: names
+    if: needs.names.outputs.package == 'true'
+    uses: ./.github/workflows/package.yml
+    secrets:
+      FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+    with:
+      mark: ${{ needs.names.outputs.package-mark }}
+
+  ready:
+    # A skipped job counts as passed, so for another label it must not carry this name.
+    name: ${{ github.event.action == 'labeled' && github.event.label.name != 'ready to merge' && 'Another label' || 'Ready to merge' }}
+    needs: [names, rust, canvas, engine, fidelity, package]
+    if: always() && (github.event.action != 'labeled' || github.event.label.name == 'ready to merge')
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Everything this version needs has passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: node scripts/ci-plan.mjs gate

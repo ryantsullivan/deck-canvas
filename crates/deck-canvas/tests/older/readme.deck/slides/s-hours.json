@@ -1,0 +1,61 @@
+{
+  "id": "s-hours",
+  "layout": "exhibit-rail",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "Automating intake frees **1,900 hours** a quarter by Q4"
+    },
+    {
+      "id": "e-chart",
+      "zone": "main",
+      "type": "chart",
+      "chart": "column",
+      "exhibit": "Hours freed per quarter, 2027",
+      "units": "hours",
+      "labels": true,
+      "highlight": [
+        "Q4"
+      ],
+      "targets": [
+        {
+          "value": 1650,
+          "label": "Plan"
+        }
+      ],
+      "source": "Larkspur Mutual time study, 2026 (illustrative)",
+      "data": {
+        "rows": [
+          [
+            "Quarter",
+            "Hours"
+          ],
+          [
+            "Q1",
+            300
+          ],
+          [
+            "Q2",
+            850
+          ],
+          [
+            "Q3",
+            1400
+          ],
+          [
+            "Q4",
+            1900
+          ]
+        ]
+      }
+    },
+    {
+      "id": "e-rail",
+      "zone": "rail",
+      "type": "text",
+      "text": "The step up comes in **Q3**\n- Both queues move to one checklist\n- The gain reaches 1,400 hours\nQ4 **passes the plan** by 250 hours\n- They go to complex claims, where the wait is longest"
+    }
+  ]
+}

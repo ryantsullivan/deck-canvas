@@ -1,0 +1,4 @@
+# The search of the public plugin for passwords and keys: every default rule of gitleaks, with no
+# exceptions. The engine's own list of key prefixes keeps spaces around each, so it is not taken for one.
+[extend]
+useDefault = true

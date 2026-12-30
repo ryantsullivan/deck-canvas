@@ -1,0 +1,14 @@
+target/
+scripts/ooxml/bin/
+scripts/ooxml/obj/
+node_modules/
+dist/
+out/
+.deck-canvas/
+.canvas-engine/
+*.log
+.DS_Store
+canvas/src/generated/
+playwright-report/
+test-results/
+evals/results/

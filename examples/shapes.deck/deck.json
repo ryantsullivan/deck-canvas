@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "title": "Tables, groups and connectors",
+  "pack": {
+    "name": "neutral",
+    "version": "0.1.0"
+  },
+  "slides": [
+    "s-table",
+    "s-team",
+    "s-long",
+    "s-icons",
+    "s-pictures"
+  ],
+  "mode": "auto",
+  "review": "draft",
+  "purpose": "preread"
+}

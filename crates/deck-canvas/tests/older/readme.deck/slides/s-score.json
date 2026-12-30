@@ -1,0 +1,118 @@
+{
+  "id": "s-score",
+  "layout": "scorecard",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "The trial teams improved on **every measure**"
+    },
+    {
+      "id": "e-first-n",
+      "zone": "first-number",
+      "type": "text",
+      "text": "2 days"
+    },
+    {
+      "id": "e-first-l",
+      "zone": "first-label",
+      "type": "text",
+      "text": "to pay a simple claim, from 9"
+    },
+    {
+      "id": "e-second-n",
+      "zone": "second-number",
+      "type": "text",
+      "text": "4%"
+    },
+    {
+      "id": "e-second-l",
+      "zone": "second-label",
+      "type": "text",
+      "text": "sent back, from 20%"
+    },
+    {
+      "id": "e-third-n",
+      "zone": "third-number",
+      "type": "text",
+      "text": "62%"
+    },
+    {
+      "id": "e-third-l",
+      "zone": "third-label",
+      "type": "text",
+      "text": "of claims paid with one touch"
+    },
+    {
+      "id": "e-fourth-n",
+      "zone": "fourth-number",
+      "type": "text",
+      "text": "4.6 of 5"
+    },
+    {
+      "id": "e-fourth-l",
+      "zone": "fourth-label",
+      "type": "text",
+      "text": "from customers, up 0.7"
+    },
+    {
+      "id": "e-trend",
+      "zone": "main",
+      "type": "chart",
+      "chart": "line",
+      "exhibit": "Days to pay a simple claim, by trial week",
+      "labels": false,
+      "source": "Spring trial, two teams (illustrative)",
+      "data": {
+        "rows": [
+          [
+            "Week",
+            "Trial teams",
+            "Other teams"
+          ],
+          [
+            "1",
+            9,
+            9.1
+          ],
+          [
+            "2",
+            8.2,
+            9
+          ],
+          [
+            "3",
+            6.4,
+            9.2
+          ],
+          [
+            "4",
+            5,
+            8.9
+          ],
+          [
+            "5",
+            3.8,
+            9
+          ],
+          [
+            "6",
+            2.9,
+            9.1
+          ],
+          [
+            "7",
+            2.3,
+            8.9
+          ],
+          [
+            "8",
+            2,
+            9
+          ]
+        ]
+      }
+    }
+  ]
+}

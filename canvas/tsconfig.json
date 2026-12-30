@@ -1,0 +1,8 @@
+{
+  "extends": "../vendor/canvas-design/tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src", "e2e", "design", "readme", "vite.config.ts", "playwright*.ts"]
+}

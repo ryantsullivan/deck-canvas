@@ -1,0 +1,140 @@
+name: Package
+
+# Builds the plugin as people install it and proves that it installs and runs, on Linux and on Windows. CI
+# calls it for a pull request that touches the packaging, and the Release workflow before it publishes.
+# The public build is made and searched each time too, so a problem shows in the pull request that brings it.
+on:
+  workflow_call:
+    inputs:
+      mark:
+        description: What to remember a pass under, from scripts/ci-plan.mjs
+        type: string
+        default: ''
+    secrets:
+      FORBIDDEN_TERMS:
+        description: The names to keep out, one a line (scripts/names.mjs)
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build, install and check the plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The search looks for everyone in the history.
+          fetch-depth: 0
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-unknown-linux-musl x86_64-pc-windows-gnu wasm32-unknown-unknown
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends gcc-mingw-w64-x86-64
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: release-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: musl-${{ runner.os }}-
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Canvas page
+        run: pnpm canvas
+      - name: Engine for Linux and for Windows
+        env:
+          DECK_CANVAS_BUILD: ${{ github.run_number }}
+        run: >
+          cargo build --locked --release -p deck-canvas
+          --target x86_64-unknown-linux-musl --target x86_64-pc-windows-gnu
+      - name: Plugin tree
+        run: >
+          node scripts/assemble-plugin.mjs --out out/plugin --require-built
+          --build ${{ github.run_number }}
+          --engine target/x86_64-unknown-linux-musl/release/deck-canvas-engine
+          --engine-windows target/x86_64-pc-windows-gnu/release/deck-canvas-engine.exe
+          --web canvas/dist
+      - name: Install it and run what was installed
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.353
+          claude plugin validate --strict out/plugin
+          node scripts/release-check.mjs out/plugin
+      - name: gitleaks
+        env:
+          VERSION: 8.21.2
+          SHA256: 5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      - name: Public plugin, made and searched
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
+        run: |
+          node --test scripts/public-plugin.test.mjs
+          node scripts/public-plugin.mjs --from out/plugin --out out/public
+          claude plugin validate --strict out/public
+          node scripts/release-check.mjs out/public
+      - name: Zip
+        run: cd out/plugin && zip -qr -X ../deck-canvas.zip . && ls -l ../deck-canvas.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deck-canvas-plugin
+          path: out/deck-canvas.zip
+          if-no-files-found: error
+      # A tar keeps the engine executable.
+      - run: tar -czf out/deck-canvas-public.tgz -C out/public .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deck-canvas-public
+          path: out/deck-canvas-public.tgz
+          if-no-files-found: error
+
+  windows:
+    name: Install and check the plugin on Windows
+    # Windows minutes cost double, so nothing is built here.
+    needs: release
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: deck-canvas-public
+          path: out
+      # Not in Git's bash: its tools take `deck-canvas-engine` for `deck-canvas-engine.exe`, so its tar
+      # writes one over the other.
+      - name: Unpack it and clone it, as an install from GitHub does
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          mkdir out/public
+          & "$env:SystemRoot\System32\tar.exe" -xzf out/deck-canvas-public.tgz -C out/public
+          git -C out/public init -q
+          git -C out/public add --all --force
+          git -C out/public -c user.name=check -c user.email=check@users.noreply.github.com commit -qm check
+          git clone -q out/public out/clone
+      - name: Install it and run what was installed
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          npm install --global @anthropic-ai/claude-code@2.1.353
+          node scripts/release-check.mjs out/clone
+      - uses: ./.github/actions/passed
+        with:
+          mark: ${{ inputs.mark }}

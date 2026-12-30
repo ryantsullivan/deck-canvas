@@ -1,0 +1,16 @@
+[
+  [
+    "check",
+    {
+      "path": "decks/claims.deck"
+    }
+  ],
+  [
+    "export",
+    {
+      "path": "decks/claims.deck",
+      "format": "pptx",
+      "fonts": "standard"
+    }
+  ]
+]

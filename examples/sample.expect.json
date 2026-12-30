@@ -1,0 +1,17 @@
+{
+  "slides": 7,
+  "charts": ["COLUMN_CLUSTERED", "DOUGHNUT", "BAR_STACKED"],
+  "notes": {
+    "2": "nine-day wait",
+    "3": "freed capacity"
+  },
+  "text": {
+    "1": ["Faster claims at Larkspur Mutual"],
+    "3": ["Hours freed per quarter, 2027", "Source: Larkspur Mutual time study"],
+    "5": ["Intake", "waiting on the Q2 data"],
+    "6": ["Assessment is the one step left", "Returned for missing documents"]
+  },
+  "groups": {
+    "6": ["Intake", "Assessment lane", "Payment", "Hand-offs"]
+  }
+}

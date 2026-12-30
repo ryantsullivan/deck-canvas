@@ -1,0 +1,83 @@
+[
+  [
+    "new_deck",
+    {
+      "path": "decks/north.deck",
+      "title": "A second claims office in Dunmore"
+    }
+  ],
+  [
+    "set_storyline",
+    {
+      "path": "decks/north.deck",
+      "thought": "Open Dunmore in September to bring the northern wait down to 7 days",
+      "slides": [
+        {
+          "id": "$cover",
+          "title": "A second claims office in Dunmore"
+        },
+        {
+          "title": "Northern customers wait 12 days, 5 more than in the south"
+        },
+        {
+          "title": "38% of claims now come from the north",
+          "layout": "exhibit"
+        },
+        {
+          "title": "Dunmore costs 1.4 million a year and opens in September"
+        },
+        {
+          "title": "We ask the board to approve Dunmore on 14 March"
+        }
+      ]
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/north.deck",
+      "slide": 2,
+      "layout": "exhibit",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Northern customers wait 12 days, 5 more than in the south</h1>\n<chart id=\"e-wait\" data-zone=\"main\" type=\"bar\" exhibit=\"Days to settle, by region\" source=\"Claims system (illustrative)\" labels>\nRegion,Days\nNorth,12\nSouth,7\n</chart>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/north.deck",
+      "slide": 3,
+      "layout": "exhibit",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">38% of claims now come from the north</h1>\n<chart id=\"e-share\" data-zone=\"main\" type=\"doughnut\" exhibit=\"Share of claims by region\" source=\"Claims system (illustrative)\" labels>\nRegion,Share\nNorth,38\nSouth,62\n</chart>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/north.deck",
+      "slide": 4,
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">Dunmore costs 1.4 million a year and opens in September</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li><b>Cost:</b> 1.4 million a year</li><li><b>Opens:</b> September</li><li><b>Effect:</b> the northern wait falls from 12 days to 7</li></ul>"
+    }
+  ],
+  [
+    "build_slide",
+    {
+      "path": "decks/north.deck",
+      "slide": 5,
+      "layout": "title-only",
+      "html": "<h1 id=\"e-title\" data-zone=\"title\">We ask the board to approve Dunmore on 14 March</h1>\n<ul id=\"e-body\" data-zone=\"main\"><li><b>Decision:</b> approve the office and its 1.4 million a year</li></ul>"
+    }
+  ],
+  [
+    "look",
+    {
+      "path": "decks/north.deck"
+    }
+  ],
+  [
+    "check",
+    {
+      "path": "decks/north.deck"
+    }
+  ]
+]

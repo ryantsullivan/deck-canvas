@@ -1,0 +1,24 @@
+{
+  "id": "s-summary",
+  "layout": "executive-summary",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "Automating intake takes simple claims from **nine days to two**"
+    },
+    {
+      "id": "e-main",
+      "zone": "main",
+      "type": "text",
+      "text": "**Most of the wait is a queue.** A simple claim takes nine days, and people work on it for 90 minutes of them.\n- Six of the nine days go before anyone opens the file\n- One claim in five goes back for a missing document\n**The spring trial shows the way out.** With one checklist and automatic document checks, the two trial teams paid simple claims in two days.\n- Assessors keep every decision, and spend their time on complex claims\n- The gain grows to 1,900 hours a quarter by Q4"
+    },
+    {
+      "id": "e-band",
+      "zone": "band",
+      "type": "text",
+      "text": "We ask the group to extend the trial to every team from April"
+    }
+  ]
+}

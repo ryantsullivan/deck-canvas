@@ -1,0 +1,22 @@
+{
+  "name": "deck-canvas",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "wasm": "node scripts/build-wasm.mjs",
+    "canvas": "pnpm wasm && pnpm --filter @deck-canvas/canvas build",
+    "check": "prettier --check canvas && pnpm --filter @deck-canvas/canvas typecheck",
+    "test:e2e": "pnpm --filter @deck-canvas/canvas test:e2e",
+    "readme:pictures": "pnpm --filter @deck-canvas/canvas readme:pictures",
+    "format": "prettier --write canvas",
+    "evals": "node scripts/evals.mjs",
+    "evals:check": "node scripts/evals-check.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

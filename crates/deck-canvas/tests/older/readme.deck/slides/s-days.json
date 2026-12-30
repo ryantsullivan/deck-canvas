@@ -1,0 +1,83 @@
+{
+  "id": "s-days",
+  "layout": "two-exhibits",
+  "elements": [
+    {
+      "id": "e-title",
+      "zone": "title",
+      "type": "text",
+      "text": "Two changes take out **seven of the nine days**"
+    },
+    {
+      "id": "e-bridge",
+      "zone": "left",
+      "type": "chart",
+      "chart": "waterfall",
+      "exhibit": "Days to pay a simple claim",
+      "units": "days",
+      "labels": true,
+      "source": "Spring trial, two teams (illustrative)",
+      "data": {
+        "rows": [
+          [
+            "Step",
+            "Days"
+          ],
+          [
+            "Today",
+            9
+          ],
+          [
+            "Shared queue",
+            -4
+          ],
+          [
+            "Document checks",
+            -3
+          ],
+          [
+            "After",
+            "total"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "e-effort",
+      "zone": "right",
+      "type": "chart",
+      "chart": "stackedBar",
+      "exhibit": "Hours of work per claim, by step",
+      "labels": false,
+      "source": "Larkspur Mutual time study, 2026 (illustrative)",
+      "data": {
+        "rows": [
+          [
+            "Kind",
+            "Intake",
+            "Assessment",
+            "Payment"
+          ],
+          [
+            "Simple",
+            0.5,
+            0.8,
+            0.2
+          ],
+          [
+            "Standard",
+            1.1,
+            3.4,
+            0.4
+          ],
+          [
+            "Complex",
+            2.0,
+            9.5,
+            1.1
+          ]
+        ]
+      }
+    }
+  ]
+}

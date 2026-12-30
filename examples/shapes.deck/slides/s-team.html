@@ -1,0 +1,15 @@
+<section data-layout="title-only">
+<h1 id="e-title" data-zone="title">One lead answers for the pilot and its three teams</h1>
+<div id="e-lead" data-box="499.2 172.8 278.4 86.4" data-shape="roundRect" style="color:var(--background)"><b>Pilot lead</b></div>
+<div id="e-teams" data-box="115.2 374.4 1046.4 86.4" data-group>
+<div id="e-intake" data-box="0 0 288 96" data-shape="rect" data-line="structure" style="background:none">Intake</div>
+<div id="e-assess" data-box="384 0 288 96" data-shape="rect" data-line="structure" style="background:none">Assessment</div>
+<div id="e-pay" data-box="768 0 288 96" data-shape="ellipse" data-line="structure" style="background:none">Payment</div>
+</div>
+<connector id="e-c1" from="e-lead" to="e-intake"></connector>
+<connector id="e-c2" from="e-lead" to="e-assess"></connector>
+<connector id="e-c3" from="e-pay" to="e-lead" data-line="accent" data-dash="dash"></connector>
+<connector id="e-c4" from="e-intake" to="e-assess" arrow="both"></connector>
+<connector id="e-c5" from="115.2 518.4" to="1161.6 518.4" arrow="none" data-line="muted"></connector>
+<connector id="e-c6" from="1056 614.4" to="864 547.2"></connector>
+</section>
