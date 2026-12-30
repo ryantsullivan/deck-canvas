@@ -56,7 +56,7 @@ export function Notes({
         ref={field}
         className="dk-notes-field"
         aria-label="Speaker notes"
-        placeholder="Speaker notes. They are never on the slide."
+        placeholder="Speaker notes"
         rows={3}
         readOnly={readOnly}
         value={shown}

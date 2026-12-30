@@ -860,9 +860,9 @@ fill=\"none\" stroke=\"{}\" stroke-opacity=\"0.25\"/></g></svg>",
         let title = match slide.title() {
             Some(t) => {
                 let title = facts::say(t, &read_facts(&self.root.join(&path)));
-                format!("{} · {n}. {}", files.deck.title, deck_model::markup::plain(&title))
+                format!("{}, slide {n}: {}", files.deck.title, deck_model::markup::plain(&title))
             }
-            None => format!("{} · slide {n}", files.deck.title),
+            None => format!("{}, slide {n}", files.deck.title),
         };
         Ok(EmbedView { svg, title, live: vec![key], ..EmbedView::default() })
     }

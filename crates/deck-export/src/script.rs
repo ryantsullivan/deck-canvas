@@ -124,7 +124,7 @@ pub fn write(title: &str, slides: &[ScriptSlide]) -> String {
             n => cues.push(format!("{n} steps to bring in")),
         }
         if !cues.is_empty() {
-            let _ = write!(out, "_{}_\n\n", cues.join(" · "));
+            let _ = write!(out, "_{}_\n\n", cues.join(", "));
         }
         if count(notes) == 0 {
             out.push_str("No notes for this slide yet.\n");
@@ -188,7 +188,7 @@ mod tests {
         ];
         let out = write("Claims #1", &slides);
         let expected = "# Claims \\#1\n\nTalk track for 3 slides, about 10 seconds at 130 words a minute.\n\
-\n## 1. Claims wait nine days\n\n_About 5 seconds · 2 steps to bring in_\n\n\
+\n## 1. Claims wait nine days\n\n_About 5 seconds, 2 steps to bring in_\n\n\
 > Open with **the wait** itself.\n\n- It is 9 days\\_today\n  - 1\\. of 3\n\nThen stop.\n\n_Next: Untitled slide_\n\
 \n## 2. Untitled slide\n\n_About 5 seconds_\n\n- One point\n- 2026\\. A year\n\n_Next: The \\*ask\\* in full_\n\
 \n## 3. The \\*ask\\* in full\n\n_1 step to bring in_\n\nNo notes for this slide yet.\n";

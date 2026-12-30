@@ -72,6 +72,7 @@ export function ChartExtras({
         <Words
           key={`line units ${textOfCell(chart.lineUnits)}`}
           label="Line units"
+          short
           hint="%, $ or days"
           value={textOfCell(chart.lineUnits)}
           onChange={(text) => onChange({ lineUnits: text.trim() || undefined })}

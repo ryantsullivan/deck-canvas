@@ -340,7 +340,7 @@
   justify-content: center;
 }
 
-/* The deck on its way: the slide's place, which appears only if it takes a while. */
+/* The deck on its way: the slide's place, which appears once and only if it takes a while. */
 .dk-opening {
   width: var(--dk-width);
   aspect-ratio: 16 / 9;
@@ -348,24 +348,13 @@
   margin: auto;
   border-radius: 2px;
   background: var(--color-surface);
-  opacity: 0;
-  animation: dk-opening 1.6s ease-in-out 0.3s infinite alternate;
+  opacity: 0.6;
+  animation: dk-opening 0s 0.3s backwards;
 }
 
 @keyframes dk-opening {
   from {
-    opacity: 0.35;
-  }
-
-  to {
-    opacity: 0.8;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dk-opening {
-    opacity: 0.6;
-    animation: none;
+    opacity: 0;
   }
 }
 
@@ -413,24 +402,11 @@
   outline: 2px solid var(--color-claude);
   outline-offset: 2px;
   pointer-events: none;
-  animation: dk-claude-breathe 2.4s ease-in-out infinite;
 }
 
 .dk-thumb[data-claude] .dk-slide {
   outline: 2px solid var(--color-claude);
   outline-offset: -2px;
-}
-
-@keyframes dk-claude-breathe {
-  50% {
-    outline-color: color-mix(in srgb, var(--color-claude) 45%, transparent);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dk-claude {
-    animation: none;
-  }
 }
 
 .dk-selection {
@@ -1156,10 +1132,19 @@
 .dk-layouts .dk-options {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-1);
-  max-height: 72vh;
+  max-height: 68vh;
+}
+
+.dk-options-about {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--size-sm);
 }
 
 .dk-layouts [role='option'] {
+  position: relative;
   display: grid;
   gap: 2px;
   align-content: start;
@@ -1184,11 +1169,6 @@
 .dk-layouts strong,
 .dk-packs strong {
   font-weight: 500;
-}
-
-.dk-layouts [role='option'] > span {
-  color: var(--color-text-muted);
-  font-size: var(--size-xs);
 }
 
 .dk-packs [role='option'] {
@@ -1294,6 +1274,12 @@
 .dk-tweaks {
   padding: var(--space-3);
   border-bottom: 1px solid var(--color-border);
+}
+
+/* Groups of the same panel stand apart by their space and headings. */
+.dk-properties:has(+ .dk-properties) {
+  padding-bottom: var(--space-1);
+  border-bottom: 0;
 }
 
 .dk-properties h2,

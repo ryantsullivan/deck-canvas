@@ -31,7 +31,14 @@ export function LayoutPicker({
       model.layouts().flatMap((l) => {
         try {
           const made = model.relayout(slide, l.name);
-          return [{ ...l, id: l.name, made, preview: sampled(made, l.name, model.zones(l.name)) }];
+          return [
+            {
+              ...l,
+              id: l.name,
+              made,
+              preview: sampled(made, l.name, model.zones(l.name)),
+            },
+          ];
         } catch {
           // Someone changed the slide to one this version cannot read while the picker is open.
           return [];
@@ -60,9 +67,10 @@ export function LayoutPicker({
       show={(l) => (
         <>
           <SlideView model={model} sources={sources} slide={l.preview} width={280} glance />
-          <strong>{l.label}</strong> <span>{l.use}</span>
+          <strong>{l.label}</strong> <span className="dc-sr-only">{l.use}</span>
         </>
       )}
+      about={(l) => l.use}
       onPick={(l) => onPick(l.made)}
       onClose={onClose}
     />

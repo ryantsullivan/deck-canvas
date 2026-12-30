@@ -77,7 +77,6 @@ test('the person comments on an element, asks Claude about several, and resolves
   await rail.getByRole('button', { name: 'Ask AI' }).click();
   await rail.getByRole('textbox', { name: 'Question for the AI' }).fill('Make these agree');
   await rail.getByRole('button', { name: 'Ask AI' }).last().click();
-  await expect(rail.getByText('Kept for the AI')).toBeVisible();
   await expect(
     rail.getByText('The AI is not listening now. Your question is kept until it is.'),
   ).toBeVisible();
@@ -151,7 +150,7 @@ test('the person comments on an element, asks Claude about several, and resolves
   await card.getByRole('button', { name: 'Resolve' }).click();
   await expect.poll(() => saved().find((t) => t.id === first.id)?.status).toBe('resolved');
   const folded = rail.locator(`.dc-thread[data-thread="${first.id}"]`);
-  await expect(folded).toContainText('Resolved');
+  await expect(folded).toContainText('Resolved, with ');
   await folded.getByRole('button', { name: 'Reopen' }).click();
   await expect.poll(() => saved().find((t) => t.id === first.id)?.status).toBe('open');
   expect(

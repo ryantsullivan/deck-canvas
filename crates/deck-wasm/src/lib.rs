@@ -753,7 +753,7 @@ mod tests {
         let out = answer(&json!({"op":"render","slide": slide}).to_string());
         let named = json!([{"id":"e","kind":"sheet","src":"plan.sheet","view":"Costs","w":384.0,"h":288.0}]);
         assert_eq!(out["ok"]["embeds"], named, "{out}");
-        assert!(out["ok"]["svg"].to_string().contains("sheet: plan.sheet · Costs"));
+        assert!(out["ok"]["svg"].to_string().contains("sheet: plan.sheet, Costs"));
         let svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"384\" height=\"288\"><clipPath id=\"c\"><rect width=\"9\" height=\"9\"/></clipPath><script>x</script></svg>";
         let blocks = json!({"e": {"svg": svg, "title": "Costs by month"}});
         let out = answer(

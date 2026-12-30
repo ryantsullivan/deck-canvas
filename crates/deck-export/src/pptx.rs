@@ -487,7 +487,7 @@ impl<'a> SlideWriter<'a> {
                     why.map(|w| format!(" ({w})")).unwrap_or_default()
                 ));
                 let what = match view {
-                    Some(view) => format!("{src} · {view}"),
+                    Some(view) => format!("{src}, {view}"),
                     None => src.clone(),
                 };
                 self.placeholder(item, &format!("{canvas}: {what}"));
