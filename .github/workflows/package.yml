@@ -104,7 +104,7 @@ jobs:
 
   windows:
     name: Install and check the plugin on Windows
-    # Windows minutes cost double, so nothing is built here.
+    # The Windows machines are slower, so nothing is built here.
     needs: release
     runs-on: windows-latest
     timeout-minutes: 10

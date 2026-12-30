@@ -41,7 +41,7 @@ export is a native, editable PowerPoint file.
   sections and headings are those of `docs/README-TEMPLATE.md` in canvas-design, the same for every canvas.
 - Name every branch `work/<topic>`: GitHub refuses any other name. Keep PRs small (under about 800 lines where you can). Squash-merge your own PR once CI is green and
   a `/code-review` pass has no open findings.
-- GitHub's minutes cost money. Test locally and push in groups. When the work and its review are done, bring
+- GitHub's checks are free here but slow. Test locally and push in groups. When the work and its review are done, bring
   main into the branch once, push, and give the PR the `ready to merge` label: only then do the slow checks
   run. Merge when the "Ready to merge" check passes on the newest commit; it is red until then. After a check
   that failed by chance, re-run only the failed jobs. `docs/ARCHITECTURE.md` has the details.
