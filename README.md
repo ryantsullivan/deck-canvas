@@ -15,20 +15,23 @@ business case or a project review, and who wants help with the pages without giv
 The first version is not released yet. Until it is, these commands do not work.
 
 ```sh
-claude plugin marketplace add ryantsullivan/deck-canvas
-claude plugin install deck-canvas@deck-canvas
+claude plugin marketplace add ryantsullivan/canvas-suite
+claude plugin install deck-canvas@canvas-suite
 ```
 
 It needs Claude Code on 64-bit x86 Linux or Windows, and a browser. There is nothing else to install, and the
 plugin fetches nothing from the network when it runs.
 
-Where GitHub cannot be reached, copy the plugin's folder over and give its path to
-`claude plugin marketplace add` instead. To update later, then restart Claude Code:
+To update later, run these and restart Claude Code:
 
 ```sh
-claude plugin marketplace update deck-canvas
-claude plugin update deck-canvas@deck-canvas
+claude plugin marketplace update canvas-suite
+claude plugin update deck-canvas@canvas-suite
 ```
+
+Where GitHub cannot be reached, download the
+[`release` branch](https://github.com/ryantsullivan/deck-canvas/tree/release) elsewhere and copy that folder
+over. Give its path to `claude plugin marketplace add`, then install `deck-canvas@deck-canvas`.
 
 ## Your first deck
 
@@ -270,8 +273,9 @@ claude plugin validate --strict out/plugin
 the way.
 
 `evals/README.md` explains the eval suite. The `Release` workflow builds the plugin, installs it from a
-marketplace and checks the installed copy; run on main with "publish" ticked, it also publishes to the
-`release` branch, which is where the marketplace installs from.
+marketplace, checks the installed copy and searches it for what must not be published. Run on main with
+"publish" ticked, it also publishes to the `release` branch, which is where the shared marketplace
+([canvas-suite](https://github.com/ryantsullivan/canvas-suite)) installs from.
 
 The pictures above come from `examples/readme.deck`. `pnpm readme:pictures` takes them again after
 `pnpm canvas` and `cargo build -p deck-canvas`; look at each one before you commit it. The parts of this
