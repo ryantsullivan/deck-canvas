@@ -171,6 +171,9 @@ function anchorFor(
   return anchor;
 }
 
+/** Someone's name in the middle of a sentence. */
+const inSentence = (name: string) => (name === 'You' ? 'you' : name);
+
 export function Comments({
   hidden,
   doc,
@@ -296,14 +299,14 @@ export function Comments({
                 onExpand={() => setOpen((s) => new Set(s).add(t.id))}
                 onReopen={() => editable && setStatus(doc, t.id, 'open')}
               >
-                Resolved · {whoTalked(t.comments.map((c) => authorName(c.author)))}
+                Resolved, with {whoTalked(t.comments.map((c) => inSentence(authorName(c.author))))}
               </ResolvedSummary>
             ) : (
               <>
                 <CommentList>
                   {t.comments
                     .filter((c) => c.body.trim())
-                    .map((c, i) => (
+                    .map((c, i, all) => (
                       <CommentItem
                         key={c.id}
                         kind={c.author.kind === 'claude' ? 'claude' : 'person'}
@@ -336,11 +339,12 @@ export function Comments({
                           }
                         />
                         <CommentText>{c.body}</CommentText>
-                        {c.toClaude && (
-                          <SentToClaude
-                            kept={waitsOnClaude(t) && !seenByClaude(t, read) && !listening}
-                          />
-                        )}
+                        {/* What still waits for an answer has where it stands under the thread. */}
+                        {c.toClaude &&
+                          !(
+                            waitsOnClaude(t) &&
+                            all.slice(i).every((x) => x.author.kind !== 'claude')
+                          ) && <SentToClaude />}
                       </CommentItem>
                     ))}
                 </CommentList>

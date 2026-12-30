@@ -19,6 +19,7 @@ export function Picker<T extends Option>({
   start,
   find,
   show,
+  about,
   className = '',
   keepFocus,
   onPick,
@@ -37,6 +38,8 @@ export function Picker<T extends Option>({
   start?: string;
   find: (query: string) => T[];
   show: (option: T) => ReactNode;
+  /** A line at the foot on the option being looked at. `show` has it too, for screen readers. */
+  about?: (option: T) => string;
   className?: string;
   /** Leave the focus alone after a pick, for one that puts it somewhere itself. */
   keepFocus?: boolean;
@@ -134,6 +137,11 @@ export function Picker<T extends Option>({
               </div>
             ))}
           </div>
+          {about && options[at] && (
+            <p className="dk-options-about" aria-hidden="true">
+              {about(options[at])}
+            </p>
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

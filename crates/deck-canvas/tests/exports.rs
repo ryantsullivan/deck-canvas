@@ -322,7 +322,7 @@ async fn the_talk_track_is_a_script_with_numbers_in() {
     assert_eq!(done["file"], "build/d.script.md", "{out}");
     assert_eq!(done["notes"], json!(["There are no speaker notes for slide 1 (Claims)."]));
     let script = std::fs::read_to_string(dir.path().join("build/d.script.md")).unwrap();
-    let slide = "## 2. The wait\n\n_About 5 seconds · 1 step to bring in_\n\n\
+    let slide = "## 2. The wait\n\n_About 5 seconds, 1 step to bring in_\n\n\
 > Claims wait 9 days.\n\n- **Two** are ours\n";
     assert!(script.contains(slide), "{script}");
 

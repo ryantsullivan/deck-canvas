@@ -126,7 +126,7 @@ fn draw(out: &mut String, slide: &str, item: &Item, theme: &Theme, media: &Media
                 }
                 _ => {
                     let what = match view {
-                        Some(view) => format!("{src} · {view}"),
+                        Some(view) => format!("{src}, {view}"),
                         None => src.clone(),
                     };
                     placeholder(out, &item.rect, &format!("{canvas}: {what}"), theme);
@@ -821,7 +821,7 @@ mod tests {
             "{ok}"
         );
         let bad = slide_with("<svg onload=\"x()\"/>");
-        assert!(!bad.contains("onload") && bad.contains("sheet: plan.sheet · A1:B4"), "{bad}");
+        assert!(!bad.contains("onload") && bad.contains("sheet: plan.sheet, A1:B4"), "{bad}");
     }
 
     #[test]

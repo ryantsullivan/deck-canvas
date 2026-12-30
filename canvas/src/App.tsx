@@ -300,7 +300,12 @@ function DeckPage({ deckKey }: { deckKey: string }) {
   }, [deckKey]);
   if (!open) return null;
   const talk = new URLSearchParams(location.search).get('presenter');
-  if (talk) return <Presenter id={talk} session={open.session} sources={open.sources} />;
+  if (talk)
+    return (
+      <TooltipProvider>
+        <Presenter id={talk} session={open.session} sources={open.sources} />
+      </TooltipProvider>
+    );
   return <DeckView session={open.session} sources={open.sources} />;
 }
 

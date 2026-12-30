@@ -156,7 +156,7 @@ async fn a_slide_embeds_in_another_canvas_and_names_its_views() {
     // The box that asks for a subtitle is only for the person on the canvas.
     assert!(!view.svg.contains("Subtitle"), "{}", view.svg);
     assert!(deck_export::embed::clean(&view.svg, "e").is_some());
-    assert_eq!(view.title, "Q1 & more · 1. Q1 & more");
+    assert_eq!(view.title, "Q1 & more, slide 1: Q1 & more");
     assert_eq!(view.live, ["deck:decks/q1.deck"]);
     assert_eq!(engine.embed(&reference(Some(&slide)), 400.0, 180.0).await.svg, view.svg);
 

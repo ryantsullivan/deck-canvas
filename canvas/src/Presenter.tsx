@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { Button } from '@canvas/design';
+import { Button, Tooltip } from '@canvas/design';
 import { clock, elapsed, Link } from './link';
 import { paragraphs } from './markup';
 import type { Model } from './model';
@@ -173,9 +173,11 @@ function PresenterView({
         <Button size="sm" variant="ghost" onClick={pause}>
           {running ? 'Pause' : 'Resume'}
         </Button>
-        <Button size="sm" variant="ghost" onClick={restart}>
-          Restart timer
-        </Button>
+        <Tooltip content="Restart timer" shortcut="R">
+          <Button size="sm" variant="ghost" onClick={restart}>
+            Restart timer
+          </Button>
+        </Tooltip>
         <span className="dk-presenter-time" aria-label="Time now">
           {new Date(time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
         </span>
@@ -206,12 +208,16 @@ function PresenterView({
           {talk.blank && <p className="dk-presenter-blank">{`The screen is ${talk.blank}.`}</p>}
         </div>
         <div className="dk-presenter-controls" role="toolbar" aria-label="Move the talk">
-          <Button size="sm" disabled={talk.atStart} onClick={talk.back}>
-            Previous
-          </Button>
-          <Button size="sm" variant="primary" disabled={talk.atEnd} onClick={talk.forward}>
-            Next
-          </Button>
+          <Tooltip content="Previous" shortcut="ArrowLeft">
+            <Button size="sm" disabled={talk.atStart} onClick={talk.back}>
+              Previous
+            </Button>
+          </Tooltip>
+          <Tooltip content="Next" shortcut="ArrowRight">
+            <Button size="sm" variant="primary" disabled={talk.atEnd} onClick={talk.forward}>
+              Next
+            </Button>
+          </Tooltip>
           <select
             className="dc-field"
             aria-label="Go to slide"
@@ -228,22 +234,26 @@ function PresenterView({
               </option>
             ))}
           </select>
-          <Button
-            size="sm"
-            variant="ghost"
-            aria-pressed={talk.blank !== null}
-            onClick={() => talk.setBlank(talk.blank ?? 'black')}
-          >
-            Blank screen
-          </Button>
-          <Button
-            size="sm"
-            variant="ghost"
-            aria-pressed={pointing}
-            onClick={() => setPointing(!pointing)}
-          >
-            Pointer
-          </Button>
+          <Tooltip content="Blank screen" shortcut="B">
+            <Button
+              size="sm"
+              variant="ghost"
+              aria-pressed={talk.blank !== null}
+              onClick={() => talk.setBlank(talk.blank ?? 'black')}
+            >
+              Blank screen
+            </Button>
+          </Tooltip>
+          <Tooltip content="Pointer" shortcut="L">
+            <Button
+              size="sm"
+              variant="ghost"
+              aria-pressed={pointing}
+              onClick={() => setPointing(!pointing)}
+            >
+              Pointer
+            </Button>
+          </Tooltip>
         </div>
       </section>
       <section className="dk-presenter-next" aria-label="Next slide">
@@ -284,7 +294,6 @@ function PresenterView({
           <span aria-hidden="true">A+</span>
           <span className="dc-sr-only">Larger notes</span>
         </Button>
-        <span>Arrows move, B blanks the screen, L points, R restarts the timer.</span>
       </footer>
     </main>
   );

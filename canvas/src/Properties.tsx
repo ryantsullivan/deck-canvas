@@ -104,11 +104,12 @@ function ChartFields({
           .slice(1)
           .map((r) => textOfCell(r[0]))
       : highlight;
-  const words = (field: string, label: string, hint: string) => (
+  const words = (field: string, label: string, hint: string, short = false) => (
     <Words
       key={`${field} ${String(chart[field] ?? '')}`}
       label={label}
       hint={hint}
+      short={short}
       value={String(chart[field] ?? '')}
       onChange={(text) => onChange({ [field]: text.trim() || undefined })}
     />
@@ -147,7 +148,7 @@ function ChartFields({
       </Checkbox>
       <ChartExtras chart={chart} names={names} onChange={onChange} />
       {words('exhibit', 'Title', 'What it shows, and when')}
-      {words('units', 'Units', 'Hours, $m or %')}
+      {words('units', 'Units', 'Hours, $m or %', true)}
       {words('source', 'Source', 'Where the numbers come from')}
     </>
   );

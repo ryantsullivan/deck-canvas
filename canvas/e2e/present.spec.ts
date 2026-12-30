@@ -224,6 +224,10 @@ async function openBoth(page: Page): Promise<Page> {
   await page.keyboard.press('Alt+Shift+S');
   const view = await popup;
   await expect(view.getByRole('main', { name: 'Presenter view' })).toBeVisible();
+  // A button says which key does the same.
+  await view.getByRole('button', { name: 'Blank screen' }).hover();
+  await expect(view.getByRole('tooltip')).toContainText('Blank screen');
+  await expect(view.locator('.dc-tooltip kbd').first()).toHaveText('B');
   return view;
 }
 

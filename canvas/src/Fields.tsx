@@ -76,22 +76,27 @@ export function Typing({ value, children }: { value: string; children: ReactNode
   );
 }
 
-/** A few words, taken on Enter or when the person leaves them. Give each value a key of its own. */
+/**
+ * A few words, taken on Enter or when the person leaves them. Give each value a key of its own.
+ * `short` is for a word or two, which stand beside their label.
+ */
 export function Words({
   label,
   value,
   hint,
+  short,
   onChange,
 }: {
   label: string;
   value: string;
   hint?: string;
+  short?: boolean;
   onChange: (text: string) => void;
 }) {
   const [holds, setHolds] = useState(false);
   useUnsaved(holds);
   return (
-    <label className="dk-alt">
+    <label className={short ? 'dc-property' : 'dk-alt'}>
       <span className="dc-property-label">{label}</span>
       <textarea
         className="dc-field"

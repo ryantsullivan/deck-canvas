@@ -35,6 +35,8 @@ test('the slide and element Claude works on are outlined, with one status line',
   await page.locator('.dk-thumb').nth(1).click();
   const outline = page.locator('.dk-claude');
   await expect(outline).toHaveCount(1);
+  // It holds still: the words in the status bar say that work goes on.
+  await expect(outline).toHaveCSS('animation-name', 'none');
   const title = (await page.locator('.dk-stage g[data-id="e-title"]').boundingBox())!;
   const drawn = (await outline.boundingBox())!;
   expect(Math.abs(drawn.x - title.x)).toBeLessThan(80);
