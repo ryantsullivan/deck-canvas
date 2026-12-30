@@ -24,7 +24,7 @@ const NOTES = [
   /^docs\//,
   /^CLAUDE\.md$/,
   /^\.github\//,
-  /^scripts\/(check-names\.mjs|design-sync\.mjs|icons\.mjs|evals\.mjs)$/,
+  /^scripts\/(check-names\.(test\.)?mjs|design-sync\.mjs|icons\.mjs|evals\.mjs)$/,
 ];
 const PLUGIN_TEXT = [/^(README|LICENSE)/, /^assets\//, /^evals\//, /^\.claude-plugin\//];
 const PAGE = [/^canvas\//, /^(package\.json|pnpm-|\.prettier)/];

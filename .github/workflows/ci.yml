@@ -64,8 +64,8 @@ jobs:
             if git cat-file -e "$BASE^{commit}" 2>/dev/null; then git log --format=%B "$BASE..HEAD"; fi
             printf '%s\n%s\n%s\n' "$BRANCH" "$TITLE" "$BODY"
           } | node scripts/check-names.mjs --stdin
-      - name: The plan leaves out only what may be left out
-        run: node --test scripts/ci-plan.test.mjs
+      - name: The names check repeats no name, and the plan leaves out only what may be left out
+        run: node --test scripts/check-names.test.mjs scripts/ci-plan.test.mjs
       - name: Which slow checks this version needs
         id: plan
         env:
