@@ -20,6 +20,8 @@ export is a native, editable PowerPoint file.
   and never run `playwright install`).
 - `vendor/canvas-design`: the shared design system and engine, vendored from the public repo
   `ryantsullivan/canvas-design-system` with `node scripts/design-sync.mjs <tag-or-commit>`. Never edit it here; change it there and sync again.
+- `site/site.json`: what the documentation site shows about deck-canvas. Its `feature` names are headings of `README.md`,
+  and its pictures are in `assets/readme/`.
 - Plugin files at the root: `.claude-plugin/`, `.mcp.json`, `skills/`, `agents/`, `hooks/`, `evals/`.
 - `docs/SLIDES.md` lists what a slide file can hold; `docs/PARITY.md` is the definition of done; `docs/DECISIONS.md` logs defaults chosen without asking;
   `docs/ARCHITECTURE.md` explains how the parts fit; `docs/UX-REVIEW.md` holds the latest interface review.
