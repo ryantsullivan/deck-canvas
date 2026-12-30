@@ -87,13 +87,6 @@ jobs:
           node scripts/public-plugin.mjs --from out/plugin --out out/public
           claude plugin validate --strict out/public
           node scripts/release-check.mjs out/public
-      - name: Zip
-        run: cd out/plugin && zip -qr -X ../deck-canvas.zip . && ls -l ../deck-canvas.zip
-      - uses: actions/upload-artifact@v4
-        with:
-          name: deck-canvas-plugin
-          path: out/deck-canvas.zip
-          if-no-files-found: error
       # A tar keeps the engine executable.
       - run: tar -czf out/deck-canvas-public.tgz -C out/public .
       - uses: actions/upload-artifact@v4

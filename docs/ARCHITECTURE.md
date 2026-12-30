@@ -241,22 +241,35 @@ Ask AI sets `toClaude` on the first comment.
 
 The plugin bundles the engine binary built with only the deck module, at
 `scripts/deck-canvas-engine`. The release workflow (`release.yml`, whose build is `package.yml`) builds it static for `x86_64-unknown-linux-musl`,
-builds the canvas, assembles the plugin tree, starts the binary with networking switched off, and
-pushes the result to the `release` branch that people install from. A second plugin with a
+builds the canvas, assembles the plugin tree, installs it and runs what was installed. A second plugin with a
 compatible engine shares this one's port (the engine's hub), each canvas with its own page: the
 deck's is at `/k/deck/`, so it is built with relative addresses. On a version mismatch each runs on
 a port of its own. `scripts/design-sync.mjs <tag>` vendors canvas-design, and canvas-design's release
 script opens that update in every canvas plugin at once.
 
-A release then goes to the public repository, which holds only the built plugin.
-`scripts/public-plugin.mjs` makes that tree from the assembled one (no source maps, evals or developer
-notes) and searches it for listed names, the names and emails of people who
-committed here, links to private conversations, passwords and keys, and files nobody expects. It stops
-the release when it finds one or cannot search. `scripts/public-push.mjs` adds the tree to the public
-repository as one commit named after the version. That job needs the `PUBLIC_DEPLOY_KEY` secret, a
-deploy key with write access to that repository alone; without it, the job says so and sends nothing. A run without "publish" ticked tries the key and
-sends nothing either.
-No search reads what a picture shows, so look at each new picture in its pull request.
+A release goes to the `release` branch of this repository, which holds only the built plugin and shares no
+history with main. `scripts/public-plugin.mjs` makes that tree from the assembled one (no source maps, evals
+or developer notes) and searches it for listed names, the names and emails of people who committed here,
+links to private conversations, passwords and keys, and files nobody expects. It stops the release when it
+finds one or cannot search. No search reads what a picture shows, so look at each new picture in its pull
+request. `scripts/public-push.mjs` then adds the tree to the branch as one commit named after the version. It
+stops when that version is not newer, or when the README still says that nothing is released.
+
+The version is `major.minor` from `.claude-plugin/plugin.json` with the number of the Release run, so each run
+gives a higher one. When `major` or `minor` changes, it may only go up.
+
+People install from [canvas-suite](https://github.com/ryantsullivan/canvas-suite), a marketplace that lists
+every canvas plugin and points at the `release` branch of each. This repository has no marketplace of its
+own. The assembled tree does: `scripts/assemble-plugin.mjs` writes one that lists only the tree, so that
+`scripts/release-check.mjs` can install it, and so can anyone who has a copy of the folder and no network.
+
+The repository's rules must let the Release workflow create and update `release`:
+
+- The ruleset "Only work branches" refuses every branch but main and `work/`. It needs `refs/heads/release`
+  among the branches it leaves out.
+- A ruleset for `refs/heads/release` alone should then refuse deleting it and force pushes. The workflow
+  does neither.
+- "Freeze every tag" stays as it is, since a release makes no tag.
 
 ## Checks on GitHub
 

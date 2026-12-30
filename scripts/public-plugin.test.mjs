@@ -11,14 +11,7 @@ import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { findNames, readNames } from './names.mjs';
-import {
-  makePublic,
-  mayEmpty,
-  peopleIn,
-  publicReadme,
-  search,
-  searchSecrets,
-} from './public-plugin.mjs';
+import { makePublic, mayEmpty, peopleIn, search, searchSecrets } from './public-plugin.mjs';
 
 const root = mkdtempSync(join(tmpdir(), 'deck-public-test-'));
 after(() => rmSync(root, { recursive: true, force: true }));
@@ -29,8 +22,7 @@ const lists = {
   names: new Set(['larkspur mutual', 'larkspurmutual'].map(sha)),
   people: ['Sam Example', 'sam@mail.example'],
 };
-const README =
-  '# deck\n\nclaude plugin marketplace add ryantsullivan/deck-canvas\n\n## Develop\n\nNotes.\n\n## License\n\n[MIT](LICENSE).\n';
+const README = '# deck\n\n## License\n\n[MIT](LICENSE).\n';
 
 /** @param {string} dir @param {Record<string, string | Buffer>} files */
 function write(dir, files) {
@@ -137,20 +129,6 @@ test('a missing or empty list of names is an error', () => {
   assert.throws(() => readNames(none, 'a b c d'), /three words/);
 });
 
-test('the README gets the public address, or stops', () => {
-  const readme = publicReadme(README);
-  assert.match(readme, /marketplace add ryantsullivan\/deck-canvas-plugin/);
-  assert.match(readme, /\[MIT\]\(LICENSE\)/);
-  assert.doesNotMatch(readme, /Develop/);
-  assert.equal(publicReadme(readme), readme);
-  assert.throws(() => publicReadme('# deck\n'), /how to install/);
-  const offline = 'Or unzip the plugin from a\n`Release` run and add that folder.\n\n## Develop';
-  assert.match(publicReadme(README.replace('## Develop', offline)), /copy this repository over/);
-  assert.throws(() =>
-    publicReadme(README.replace('## Develop', 'See a `Release` run.\n\n## Develop')),
-  );
-});
-
 // Only the rule is tried, on made-up paths, so a mistake in it can empty nothing.
 test('a folder worth keeping may not be emptied', () => {
   /** @param {string} out */
@@ -232,38 +210,28 @@ test('a key is found in text, a drawing and compiled files', { skip: !gitleaks }
   }
 });
 
-test('the push adds a newer version once and refuses to go back', () => {
+test('the push starts the branch, adds a newer version once and refuses to go back', () => {
   const remote = join(root, 'remote.git');
   /** @param {string[]} args */
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
   git('init', '--quiet', '--bare', '-b', 'main', remote);
-  const seed = join(root, 'seed');
-  git('clone', '--quiet', remote, seed);
-  write(seed, { 'old.txt': 'gone next time' });
-  git('-C', seed, 'add', '.');
-  git('-C', seed, '-c', 'user.name=a', '-c', 'user.email=a@a.example', 'commit', '-qm', 'Start');
-  git('-C', seed, 'push', '--quiet', 'origin', 'HEAD:main');
-  /** @param {string} tree @param {string[]} flags */
-  const push = (tree, ...flags) =>
-    spawnSync(
-      'node',
-      [fileURLToPath(new URL('public-push.mjs', import.meta.url)), remote, tree, ...flags],
-      {
-        encoding: 'utf8',
-      },
-    );
-  const nine = publicTree({}, '0.1.9');
-  assert.match(push(nine, '--dry-run').stdout, /would take 0\.1\.9/);
-  assert.match(push(nine, '--dry').stderr, /not an option/);
-  assert.equal(git('-C', remote, 'log', '--format=%s', 'main'), 'Start\n');
+  const script = fileURLToPath(new URL('public-push.mjs', import.meta.url));
+  /** @param {string} tree @param {string} [to] */
+  const push = (tree, to = remote) => spawnSync('node', [script, to, tree], { encoding: 'utf8' });
+  const early = { 'README.md': 'The first version is not released yet.' };
+  assert.match(push(publicTree(early)).stderr, /nothing is released yet/);
+  assert.notEqual(push(publicTree(), join(root, 'no-such.git')).status, 0);
+  assert.equal(git('-C', remote, 'branch'), '');
+  const nine = publicTree({ 'skills/old.md': 'gone next time' }, '0.1.9');
   assert.match(push(nine).stdout, /Published 0\.1\.9/);
   assert.match(push(nine).stdout, /already has 0\.1\.9/);
   assert.match(push(publicTree({ 'skills/a.md': 'x' }, '0.1.9')).stderr, /not newer/);
   assert.match(push(publicTree({}, '0.1.10')).stdout, /Published 0\.1\.10/);
   assert.match(push(publicTree({}, '0.1.9')).stderr, /not newer/);
   assert.equal(
-    git('-C', remote, 'log', '--format=%B', 'main').replace(/\n+/g, '\n'),
-    'deck-canvas 0.1.10\ndeck-canvas 0.1.9\nStart\n',
+    git('-C', remote, 'log', '--format=%B', 'release').replace(/\n+/g, '\n'),
+    'deck-canvas 0.1.10\ndeck-canvas 0.1.9\n',
   );
-  assert.doesNotMatch(git('-C', remote, 'ls-tree', '-r', '--name-only', 'main'), /old\.txt/);
+  assert.doesNotMatch(git('-C', remote, 'ls-tree', '-r', '--name-only', 'release'), /old\.md/);
+  assert.equal(git('-C', remote, 'branch', '--format=%(refname:short)'), 'release\n');
 });
