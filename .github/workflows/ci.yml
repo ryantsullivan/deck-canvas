@@ -1,6 +1,6 @@
 name: CI
 
-# GitHub's minutes cost money, so only the names check runs on every push to a pull request. The slow checks
+# The slow checks take a while, so only the names check runs on every push to a pull request. The others
 # wait for the "ready to merge" label: give it once the work is done and main is in the branch. A check whose
 # files already passed is not repeated, here or on main (scripts/ci-plan.mjs). "Ready to merge" fails until
 # everything the newest version needs has passed.
@@ -26,7 +26,7 @@ jobs:
   names:
     name: Only made-up names
     if: github.event.action != 'labeled' || github.event.label.name == 'ready to merge'
-    # GitHub's smallest machine, at a third of the price.
+    # GitHub's smallest machine is enough for this.
     runs-on: ubuntu-slim
     timeout-minutes: 5
     outputs:
