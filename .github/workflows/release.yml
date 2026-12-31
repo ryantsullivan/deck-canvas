@@ -3,9 +3,9 @@ name: Release
 # Builds, checks and searches the plugin (package.yml). Nothing is published unless someone runs this by hand
 # on main with "publish" ticked: then the searched tree becomes the next commit of the `release` branch, which
 # the marketplace that all the canvas plugins share points at. Nothing is published when the search finds
-# something or cannot run, or when the plugin changed after the README was last looked at. The version is
-# `major.minor` from .claude-plugin/plugin.json with the number of this run, so each release is newer than the
-# one before.
+# something or cannot run, when a security notice is out for something built in, or when the plugin changed
+# after the README was last looked at. The version is `major.minor` from .claude-plugin/plugin.json with the
+# number of this run, so each release is newer than the one before.
 on:
   workflow_dispatch:
     inputs:
@@ -27,10 +27,26 @@ jobs:
     secrets:
       FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
 
+  advisories:
+    name: Security notices for what is built in
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/advisories.mjs
+
   publish:
     name: Publish to the release branch
     if: inputs.publish && github.ref == 'refs/heads/main'
-    needs: package
+    needs: [package, advisories]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

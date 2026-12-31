@@ -259,6 +259,9 @@ The Release job also stops when the plugin changed after the README was last hel
 `node vendor/canvas-design/plugin/readme.mjs .`, correct what no longer fits, and commit the note it asks for in
 `docs/readme-review.json`.
 
+It stops too when a security notice is out for a crate or npm package that is built in (`scripts/advisories.mjs`). Update
+that package, or say in the script why the notice does not matter here.
+
 The version is `major.minor` from `.claude-plugin/plugin.json` with the number of the Release run, so each run
 gives a higher one. When `major` or `minor` changes, it may only go up.
 
