@@ -8,6 +8,10 @@ on:
     branches: [main]
     paths: [README.md, 'site/**', 'assets/**', LICENSE, .github/workflows/site.yml]
   workflow_dispatch:
+# The whole run waits its turn, so that an older build never goes out after a newer one.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -27,8 +31,6 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
-    concurrency:
-      group: pages
     steps:
       - id: pages
         uses: actions/deploy-pages@v5
