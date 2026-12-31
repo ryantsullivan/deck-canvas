@@ -22,7 +22,7 @@ claude plugin install deck-canvas@canvas-suite
 It needs Claude Code on 64-bit x86 Linux or Windows, and a browser. There is nothing else to install, and the
 plugin fetches nothing from the network when it runs.
 
-To update later, run these and restart Claude Code:
+To update later, run these two, then restart Claude Code:
 
 ```sh
 claude plugin marketplace update canvas-suite
@@ -30,8 +30,8 @@ claude plugin update deck-canvas@canvas-suite
 ```
 
 Where GitHub cannot be reached, download the
-[`release` branch](https://github.com/ryantsullivan/deck-canvas/tree/release) elsewhere and copy that folder
-over. Give its path to `claude plugin marketplace add`, then install `deck-canvas@deck-canvas`.
+[`release` branch](https://github.com/ryantsullivan/deck-canvas/tree/release) elsewhere, copy that folder to
+`.claude/skills/deck-canvas` in your home folder, and restart Claude Code.
 
 ## Your first deck
 

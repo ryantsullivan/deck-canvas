@@ -255,13 +255,17 @@ finds one or cannot search. No search reads what a picture shows, so look at eac
 request. `scripts/public-push.mjs` then adds the tree to the branch as one commit named after the version. It
 stops when that version is not newer, or when the README still says that nothing is released.
 
+The Release job also stops when the plugin changed after the README was last held against it. Before a release, run
+`node vendor/canvas-design/plugin/readme.mjs .`, correct what no longer fits, and commit the note it asks for in
+`docs/readme-review.json`.
+
 The version is `major.minor` from `.claude-plugin/plugin.json` with the number of the Release run, so each run
 gives a higher one. When `major` or `minor` changes, it may only go up.
 
 People install from [canvas-suite](https://github.com/ryantsullivan/canvas-suite), a marketplace that lists
 every canvas plugin and points at the `release` branch of each. This repository has no marketplace of its
 own. The assembled tree does: `scripts/assemble-plugin.mjs` writes one that lists only the tree, so that
-`scripts/release-check.mjs` can install it, and so can anyone who has a copy of the folder and no network.
+`scripts/release-check.mjs` can install it.
 
 The repository's rules must let the Release workflow create and update `release`:
 
